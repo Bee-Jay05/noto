@@ -1,0 +1,32 @@
+import type { Config } from "tailwindcss"
+
+const config: Config = {
+  darkMode: ["class", ".dark"],
+  content: [
+    "./src/app/**/*.{ts,tsx}",
+    "./src/components/**/*.{ts,tsx}",
+    "./src/pages/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        sticky: {
+          yellow: '#FEF08A',
+          green: '#BBF7D0',
+          blue: '#BAE6FD',
+          pink: '#FBCFE8',
+          purple: '#E9D5FF',
+          orange: '#FED7AA',
+        }
+      },
+      fontFamily: {
+        display: ["var(--font-sora)"],
+        body: ["var(--font-inter)"],
+      }
+    },
+  },
+  plugins: [],
+}
+
+export default config
