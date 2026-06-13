@@ -21,8 +21,7 @@ const config: Config = {
         }
       },
       fontFamily: {
-        display: ["var(--font-sora)"],
-        body: ["var(--font-inter)"],
+        sans: ["var(--font-poppins)"],
       }
     },
   },
