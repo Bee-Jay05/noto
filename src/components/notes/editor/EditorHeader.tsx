@@ -169,28 +169,28 @@ export default function EditorHeader({
             Delete
           </button>
           <button
-  type="button"
-  onClick={onTogglePin}
-  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-black/5"
-  aria-label={note.isPinned ? 'Unpin note' : 'Pin note'}
->
-  {note.isPinned ? (
-    <PinOff className="h-4 w-4" />
-  ) : (
-    <Pin className="h-4 w-4" />
-  )}
-  {note.isPinned ? 'Unpin' : 'Pin'}
-</button>
+            type="button"
+            onClick={onTogglePin}
+            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-black/5"
+            aria-label={note.isPinned ? 'Unpin note' : 'Pin note'}
+          >
+            {note.isPinned ? (
+              <PinOff className="h-4 w-4" />
+            ) : (
+              <Pin className="h-4 w-4" />
+            )}
+            {note.isPinned ? 'Unpin' : 'Pin'}
+          </button>
 
-<button
-  type="button"
-  onClick={onToggleArchive}
-  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-black/5"
-  aria-label={note.isArchived ? 'Unarchive note' : 'Archive note'}
->
-  <Archive className="h-4 w-4" />
-  {note.isArchived ? 'Unarchive' : 'Archive'}
-</button>
+          <button
+            type="button"
+            onClick={onToggleArchive}
+            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-black/5"
+            aria-label={note.isArchived ? 'Unarchive note' : 'Archive note'}
+          >
+            <Archive className="h-4 w-4" />
+            {note.isArchived ? 'Unarchive' : 'Archive'}
+          </button>
         </div>
         
       </div>
