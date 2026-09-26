@@ -40,7 +40,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       {/* rounded-3xl gives it a clean inset-card feel against white.          */}
       <div className="hidden lg:block flex-1 p-3">
         <div className="relative w-full h-full bg-[#f5f5f5] rounded-3xl overflow-hidden border border-black/5">
-          <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-black/10" />
+          <div className="absolute inset-0 bg-linear-to-b from-white/5 to-black/10" />
           <AuthSlideshow />
         </div>
       </div>

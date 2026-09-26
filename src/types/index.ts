@@ -1,6 +1,8 @@
 import type { JSONContent } from '@tiptap/core'
 import type { notes, tags, noteTags, boardColumns } from '@/lib/db/schema'
 
+export type { JSONContent }
+
 // ─────────────────────────────────────────────────────────────────────────────
 // SECTION 1 — NARROW DOMAIN TYPES
 //
@@ -65,9 +67,17 @@ export type TagColor = (typeof TAG_COLORS)[number]
 
 type DrizzleNote = typeof notes.$inferSelect
 
-export type Note = Omit<DrizzleNote, 'content' | 'color'> & {
+export type Note = Omit<DrizzleNote, 'content' | 'color' | 'createdAt' | 'updatedAt'> & {
   content: JSONContent | null  // narrows `unknown` → Tiptap's doc shape
   color: StickyColorName       // narrows `string | null` → constrained union
+  // Drizzle infers timestamp columns as `Date`, but NextResponse.json()
+  // serializes Dates to ISO strings — and that's what the client actually
+  // receives after `res.json()`. Typing these as `Date` here would silently
+  // lie about the wire format. lib/api/notes.ts mappers call .toISOString()
+  // explicitly so the type is accurate at every step, not just after an
+  // invisible JSON.stringify conversion.
+  createdAt: string
+  updatedAt: string
 }
 
 // For insert operations. Drizzle makes DB-defaulted fields optional here,
@@ -77,12 +87,15 @@ export type NewNote = Omit<typeof notes.$inferInsert, 'content' | 'color'> & {
   color?: StickyColorName
 }
 
-export type Tag        = typeof tags.$inferSelect
+// Same Date → string correction as Note (see above) — Drizzle infers Date,
+// the wire format is string.
+export type Tag = Omit<typeof tags.$inferSelect, 'createdAt'> & { createdAt: string }
 export type NewTag     = typeof tags.$inferInsert
 
 export type NoteTag    = typeof noteTags.$inferSelect
 
-export type BoardColumn    = typeof boardColumns.$inferSelect
+// Same Date → string correction as Note.
+export type BoardColumn = Omit<typeof boardColumns.$inferSelect, 'createdAt'> & { createdAt: string }
 export type NewBoardColumn = typeof boardColumns.$inferInsert
 
 

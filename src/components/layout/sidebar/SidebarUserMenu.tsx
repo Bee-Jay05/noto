@@ -6,6 +6,7 @@ import { LogOut } from 'lucide-react'
 import type { User } from '@supabase/supabase-js'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import Image from 'next/image'
 
 interface Props {
   user: User | null
@@ -46,6 +47,11 @@ export default function SidebarUserMenu({
   }
 
   initials = initials.toUpperCase();
+
+  const avatarUrl =
+    user?.user_metadata?.avatar_url ||
+    user?.user_metadata?.picture ||
+    null
   
   
   return (
@@ -63,13 +69,24 @@ export default function SidebarUserMenu({
       >
         <div
           className="
-            flex h-10 w-10 shrink-0 items-center justify-center
-            rounded-full
+            relative flex h-10 w-10 shrink-0 items-center justify-center
+            overflow-hidden rounded-full
             bg-zinc-900
             text-sm font-semibold text-white
           "
         >
-          {initials}
+          {avatarUrl ? (
+            <Image
+              src={avatarUrl}
+              alt={`${name} profile picture`}
+              fill
+              sizes="40px"
+              className="object-cover"
+              referrerPolicy="no-referrer"
+            />
+          ) : (
+            initials
+          )}
         </div>
 
         <AnimatePresence mode="wait">

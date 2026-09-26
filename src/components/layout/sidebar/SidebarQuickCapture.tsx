@@ -1,22 +1,25 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
-import { Plus } from 'lucide-react'
+import { Plus, Loader2 } from 'lucide-react'
 
 interface Props {
   isOpen: boolean
   onOpen: () => void
+  isCreating?: boolean
 }
 
 export default function SidebarQuickCapture({
   isOpen,
   onOpen,
+  isCreating = false,
 }: Props) {
   return (
     <motion.button
       onClick={onOpen}
-      whileHover={{ scale: 1.01 }}
-      whileTap={{ scale: 0.98 }}
+      disabled={isCreating}
+      whileHover={{ scale: isCreating ? 1 : 1.01 }}
+      whileTap={{ scale: isCreating ? 1 : 0.98 }}
       className={`
         group
         flex h-11 w-full items-center
@@ -33,13 +36,17 @@ export default function SidebarQuickCapture({
         hover:bg-zinc-800
         hover:shadow-md
 
+        disabled:opacity-50
+        disabled:cursor-not-allowed
+
         ${isOpen ? '' : 'justify-center'}
       `}
     >
-      <Plus
-        size={18}
-        className="shrink-0"
-      />
+      {isCreating ? (
+        <Loader2 size={18} className="shrink-0 animate-spin" />
+      ) : (
+        <Plus size={18} className="shrink-0" />
+      )}
 
       <AnimatePresence>
         {isOpen && (

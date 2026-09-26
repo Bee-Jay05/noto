@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import "./globals.css"
 import { cn } from "@/lib/utils"
 import { Sora, Inter, Poppins } from "next/font/google"
+import { Providers } from "./providers"
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -22,7 +23,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("h-full", poppins.className)}>
       <body className="min-h-screen bg-[#FAFAF7] antialiased">
-        {children}
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   )

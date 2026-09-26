@@ -62,22 +62,32 @@ export default function TopNav({
   // A single `useNotesStore(s => s)` would re-render TopNav on every
   // keystroke in the editor (searchQuery, saveStatus, etc.) — wasted work
   // for a component that animates on every render via Framer Motion.
-  const activeView        = useNotesStore((s) => s.activeView)
-  const activeTagFilters  = useNotesStore((s) => s.activeTagFilters)
-  const setActiveView     = useNotesStore((s) => s.setActiveView)
-  const setSelectedNoteId = useNotesStore((s) => s.setSelectedNoteId)
-  const setIsSearchOpen   = useNotesStore((s) => s.setIsSearchOpen)
-  const clearTagFilters   = useNotesStore((s) => s.clearTagFilters)
-  const toggleSidebar     = useNotesStore((s) => s.toggleSidebar)
+  const activeView           = useNotesStore((s) => s.activeView)
+  const activeTagFilters     = useNotesStore((s) => s.activeTagFilters)
+  const setActiveView        = useNotesStore((s) => s.setActiveView)
+  const setSelectedNoteId    = useNotesStore((s) => s.setSelectedNoteId)
+  const setIsSearchOpen      = useNotesStore((s) => s.setIsSearchOpen)
+  const clearTagFilters      = useNotesStore((s) => s.clearTagFilters)
+  const toggleSidebar        = useNotesStore((s) => s.toggleSidebar)
+  const createNoteAction     = useNotesStore((s) => s.createNoteAction)
+  const isCreatingNoteStore  = useNotesStore((s) => s.isCreatingNote)
 
   const handleNewNote = useCallback(() => {
+    // Priority: use prop callback if provided, otherwise use store action
     if (onNewNote) {
       onNewNote()
       return
     }
+
+    if (createNoteAction) {
+      createNoteAction()
+      return
+    }
+
+    // Fallback: no callback available, just switch to editor view
     setSelectedNoteId(null)
     setActiveView('editor')
-  }, [onNewNote, setSelectedNoteId, setActiveView])
+  }, [onNewNote, createNoteAction, setSelectedNoteId, setActiveView])
 
   // ⌘K → open search · ⌘N → new note
   useEffect(() => {
@@ -143,7 +153,7 @@ export default function TopNav({
 
         <ViewToggle />
 
-        <NewNoteButton onClick={handleNewNote} loading={isCreatingNote} />
+        <NewNoteButton onClick={handleNewNote} loading={isCreatingNote || isCreatingNoteStore} />
       </div>
     </header>
   )
@@ -230,7 +240,7 @@ function SearchTrigger({ onClick, className = '' }: SearchTriggerProps) {
   return (
     <button
       onClick={onClick}
-      className={`flex items-center gap-2.5 px-3 py-[7px] rounded-lg
+      className={`flex items-center gap-2.5 px-3  rounded-lg
         bg-gray-50 border border-gray-200/70 text-left
         hover:bg-gray-100 hover:border-gray-300/80
         transition-colors duration-150 ${className}`}

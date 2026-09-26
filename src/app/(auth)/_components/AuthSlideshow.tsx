@@ -76,7 +76,7 @@ export default function AuthSlideshow() {
       <div style={contentStyle} className="flex flex-col items-center text-center">
         {/* Image — uses next/image for optimization. `fill` + wrapper div for
             responsive sizing. drop-shadow makes transparent PNGs pop on dark bg. */}
-        <div className="relative w-[260px] h-[260px] xl:w-[480px] xl:h-[480px] mb-10">
+        <div className="relative w-65 h-65 xl:w-120 xl:h-120 mb-10">
           <Image
             src={slide.image}
             alt={slide.title}
@@ -91,7 +91,7 @@ export default function AuthSlideshow() {
           {slide.title}
         </h2>
 
-        <p className="text-sm xl:text-[15px] text-dark/40 max-w-[280px] leading-relaxed">
+        <p className="text-sm xl:text-[15px] text-dark/40 max-w-70 leading-relaxed">
           {slide.description}
         </p>
       </div>
@@ -99,7 +99,7 @@ export default function AuthSlideshow() {
       {/* ── Progress bar + dot indicators ──────────────────────────────── */}
       <div className="absolute bottom-10 flex flex-col items-center gap-4 w-full px-10 xl:px-14">
         {/* Progress bar — thin line that fills from left over SLIDE_DURATION_MS */}
-        <div className="w-full max-w-[200px] h-px bg-black/10 rounded-full overflow-hidden">
+        <div className="w-full max-w-50 h-px bg-black/10 rounded-full overflow-hidden">
           <div
             key={active} // re-mount to restart animation on slide change
             className="h-full bg-black/40 rounded-full"

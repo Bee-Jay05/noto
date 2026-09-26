@@ -141,19 +141,19 @@ export default function SignupForm() {
             </div>
           </div>
           <div className="space-y-1 text-xs">
-  <p className={rules.length ? "text-green-600" : "text-muted-foreground"}>
-    At least 8 characters
-  </p>
-  <p className={rules.uppercase ? "text-green-600" : "text-muted-foreground"}>
-    One uppercase letter
-  </p>
-  <p className={rules.number ? "text-green-600" : "text-muted-foreground"}>
-    One number
-  </p>
-  <p className={rules.symbol ? "text-green-600" : "text-muted-foreground"}>
-    One symbol
-  </p>
-</div>
+            <p className={rules.length ? "text-green-600" : "text-muted-foreground"}>
+              At least 8 characters
+            </p>
+            <p className={rules.uppercase ? "text-green-600" : "text-muted-foreground"}>
+              One uppercase letter
+            </p>
+            <p className={rules.number ? "text-green-600" : "text-muted-foreground"}>
+              One number
+            </p>
+            <p className={rules.symbol ? "text-green-600" : "text-muted-foreground"}>
+              One symbol
+            </p>
+          </div>
           <Button type='submit' className="w-full h-11 mt-4" disabled={loading}>
             {loading ? (
               <>

@@ -21,11 +21,13 @@ const config: Config = {
         }
       },
       fontFamily: {
-        sans: ["var(--font-poppins)"],
+        poppins: ["var(--font-poppins)", "sans-serif"],
       }
     },
   },
-  plugins: [],
+  plugins: [
+    require('@tailwindcss/typography'),
+  ],
 }
 
 export default config

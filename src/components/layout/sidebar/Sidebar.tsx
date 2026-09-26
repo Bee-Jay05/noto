@@ -42,6 +42,8 @@ export default function Sidebar({
     toggleSidebar,
     setActiveView,
     resetFilters,
+    createNoteAction,
+    isCreatingNote,
   } = useNotesStore()
 
   const [user, setUser] = useState<User | null>(null)
@@ -91,7 +93,14 @@ export default function Sidebar({
         <div className="mt-6">
           <SidebarQuickCapture
             isOpen={isSidebarOpen}
-            onOpen={() => setIsQuickCaptureOpen(true)}
+            onOpen={() => {
+              if (createNoteAction) {
+                createNoteAction()
+              } else {
+                setIsQuickCaptureOpen(true)
+              }
+            }}
+            isCreating={isCreatingNote}
           />
         </div>
 
@@ -149,7 +158,7 @@ export default function Sidebar({
           whileTap={{ scale: 0.94 }}
           className="
             absolute
-            right-[-16px]
+            -right-4
             top-6
             z-20
 
@@ -211,7 +220,7 @@ export default function Sidebar({
               transition={SPRING}
               className="
                 relative
-                w-[280px]
+                w-70
 
                 border-r border-zinc-200
 

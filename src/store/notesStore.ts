@@ -43,6 +43,13 @@ interface NotesStore {
   isFocusMode: boolean
   toggleFocusMode: () => void
   setFocusMode: (enabled: boolean) => void
+
+  // Note Creation Action
+  // Registered by NotesPage, called by TopNav/Sidebar
+  createNoteAction: (() => void) | null
+  setCreateNoteAction: (action: (() => void) | null) => void
+  isCreatingNote: boolean
+  setIsCreatingNote: (creating: boolean) => void
 }
 
 export const useNotesStore = create<NotesStore>()(
@@ -143,6 +150,19 @@ export const useNotesStore = create<NotesStore>()(
 
       setFocusMode: (enabled) =>
         set({ isFocusMode: enabled }),
+
+      // ───────────────────────────
+      // Note Creation Action
+      // ───────────────────────────
+      createNoteAction: null,
+
+      setCreateNoteAction: (action) =>
+        set({ createNoteAction: action }),
+
+      isCreatingNote: false,
+
+      setIsCreatingNote: (creating) =>
+        set({ isCreatingNote: creating }),
     }),
     {
       name: 'notes-store',

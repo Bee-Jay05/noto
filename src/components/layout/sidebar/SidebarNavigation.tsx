@@ -42,9 +42,6 @@ export default function SidebarNavigation({
   const {
     activeView,
     setActiveView,
-  } = useNotesStore()
- 
-  const {
     showPinnedOnly,
     showArchivedOnly,
     showFavoritesOnly,
