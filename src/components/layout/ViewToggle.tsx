@@ -51,7 +51,7 @@ export default function ViewToggle({ className = '' }: ViewToggleProps) {
             aria-selected={isActive}
             aria-label={label}
             onClick={() => setActiveView(id)}
-            className="relative px-2.5 py-[5px] rounded-lg text-sm font-medium"
+            className="relative px-2.5 py-1.25 rounded-lg text-sm font-medium"
           >
             {isActive && (
               // Shared layoutId: Framer Motion animates this element's

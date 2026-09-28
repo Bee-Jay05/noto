@@ -46,12 +46,14 @@ export default function NotesPage() {
   const showArchivedOnly = useNotesStore((s) => s.showArchivedOnly)
   const searchQuery = useNotesStore((s) => s.searchQuery)
   const selectedNoteId = useNotesStore((s) => s.selectedNoteId)
+  const sortOption = useNotesStore((s) => s.sortOption)
 
-  const { data: notes } = useNotes({
+  const { data: notes, isLoading: isNotesLoading } = useNotes({
     tagIds: activeTagFilters.length > 0 ? activeTagFilters : undefined,
     isPinned: showPinnedOnly ? true : undefined,
     isArchived: showArchivedOnly ? true : undefined,
     search: searchQuery || undefined,
+    sort: sortOption,
   })
 
   // Get UI state selections
@@ -256,13 +258,15 @@ export default function NotesPage() {
         />
       )}
 
-      {activeView === 'list' && 
+      {activeView === 'list' && (
         <ListView
           notes={notes || []}
+          isLoading={isNotesLoading}
           onTogglePin={handleTogglePin}
           onToggleArchive={handleToggleArchive}
+          onDelete={handleDeleteNote}
         />
-      }
+      )}
 
       {activeView === 'board' && <div>Board view coming soon</div>}
 

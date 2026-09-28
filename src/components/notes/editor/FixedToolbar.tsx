@@ -43,6 +43,20 @@ export interface FixedToolbarProps {
 export default function FixedToolbar({ editor, onAIClick }: FixedToolbarProps) {
   if (!editor) return null
 
+  console.log('[FixedToolbar] Mounted with editor:', editor.isActive)
+
+  // Helper to run commands with error handling and logging
+  const runCommand = (name: string, command: () => boolean) => {
+    try {
+      const result = command()
+      console.log(`[Toolbar] ${name}:`, result)
+      return result
+    } catch (e) {
+      console.error(`[Toolbar] ${name} error:`, e)
+      return false
+    }
+  }
+
   // Groups are separated by visual dividers. Defining them here (inside the
   // component) lets `editor.chain().focus()` capture the live editor instance
   // rather than a stale closure from module scope.
@@ -52,19 +66,19 @@ export default function FixedToolbar({ editor, onAIClick }: FixedToolbarProps) {
       {
         icon: Heading1,
         label: 'Heading 1',
-        action: () => editor.chain().focus().toggleHeading({ level: 1 }).run(),
+        action: () => runCommand('H1', () => editor.chain().focus().toggleHeading({ level: 1 }).run()),
         isActive: () => editor.isActive('heading', { level: 1 }),
       },
       {
         icon: Heading2,
         label: 'Heading 2',
-        action: () => editor.chain().focus().toggleHeading({ level: 2 }).run(),
+        action: () => runCommand('H2', () => editor.chain().focus().toggleHeading({ level: 2 }).run()),
         isActive: () => editor.isActive('heading', { level: 2 }),
       },
       {
         icon: Heading3,
         label: 'Heading 3',
-        action: () => editor.chain().focus().toggleHeading({ level: 3 }).run(),
+        action: () => runCommand('H3', () => editor.chain().focus().toggleHeading({ level: 3 }).run()),
         isActive: () => editor.isActive('heading', { level: 3 }),
       },
     ],
@@ -73,19 +87,19 @@ export default function FixedToolbar({ editor, onAIClick }: FixedToolbarProps) {
       {
         icon: List,
         label: 'Bullet list',
-        action: () => editor.chain().focus().toggleBulletList().run(),
+        action: () => runCommand('BulletList', () => editor.chain().focus().toggleBulletList().run()),
         isActive: () => editor.isActive('bulletList'),
       },
       {
         icon: ListOrdered,
         label: 'Numbered list',
-        action: () => editor.chain().focus().toggleOrderedList().run(),
+        action: () => runCommand('OrderedList', () => editor.chain().focus().toggleOrderedList().run()),
         isActive: () => editor.isActive('orderedList'),
       },
       {
         icon: ListChecks,
         label: 'Task list',
-        action: () => editor.chain().focus().toggleTaskList().run(),
+        action: () => runCommand('TaskList', () => editor.chain().focus().toggleTaskList().run()),
         isActive: () => editor.isActive('taskList'),
       },
     ],
@@ -94,13 +108,13 @@ export default function FixedToolbar({ editor, onAIClick }: FixedToolbarProps) {
       {
         icon: Code2,
         label: 'Code block',
-        action: () => editor.chain().focus().toggleCodeBlock().run(),
+        action: () => runCommand('CodeBlock', () => editor.chain().focus().toggleCodeBlock().run()),
         isActive: () => editor.isActive('codeBlock'),
       },
       {
         icon: Quote,
         label: 'Blockquote',
-        action: () => editor.chain().focus().toggleBlockquote().run(),
+        action: () => runCommand('Blockquote', () => editor.chain().focus().toggleBlockquote().run()),
         isActive: () => editor.isActive('blockquote'),
       },
     ],
@@ -109,15 +123,14 @@ export default function FixedToolbar({ editor, onAIClick }: FixedToolbarProps) {
       {
         icon: Minus,
         label: 'Divider',
-        // Divider has no toggle — it's always an insert
-        action: () => editor.chain().focus().setHorizontalRule().run(),
+        action: () => runCommand('HorizontalRule', () => editor.chain().focus().setHorizontalRule().run()),
         isActive: () => false,
       },
     ],
   ]
 
   return (
-    <div className="flex items-center gap-0.5 px-3 h-10 shrink-0 border-b border-gray-100">
+    <div className="flex items-center gap-0.5 px-3 h-10 shrink-0">
       {groups.map((group, gi) => (
         <div key={gi} className="flex items-center gap-0.5">
           {group.map(({ icon: Icon, label, action, isActive }) => {

@@ -28,6 +28,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { createPortal } from 'react-dom'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Heading from '@tiptap/extension-heading'
@@ -44,6 +45,7 @@ import Highlight from '@tiptap/extension-highlight'
 import Typography from '@tiptap/extension-typography'
 import { createLowlight, common } from 'lowlight'
 import type { JSONContent } from '@tiptap/core'
+import { Maximize2, Minimize2 } from 'lucide-react'
 
 import { useNotesStore } from '@/store/notesStore'
 import { useNote, useUpdateNote } from '@/hooks/useNotes'
@@ -85,6 +87,8 @@ export default function NoteEditor({
 }: NoteEditorProps) {
   // ── Store ──────────────────────────────────────────────────────────────────
   const selectedNoteId = useNotesStore((s) => s.selectedNoteId)
+  const isFocusMode = useNotesStore((s) => s.isFocusMode)
+  const toggleFocusMode = useNotesStore((s) => s.toggleFocusMode)
 
   // ── Server state ───────────────────────────────────────────────────────────
   const { data: note, isLoading } = useNote(selectedNoteId ?? undefined)
@@ -95,6 +99,7 @@ export default function NoteEditor({
   const [saveStatus, setSaveStatus]         = useState<SaveStatus>('idle')
   const [lastSavedAt, setLastSavedAt]       = useState<Date | null>(null)
   const [isAIPanelOpen, setIsAIPanelOpen]   = useState(false)
+  const [isMounted, setIsMounted] = useState(false)
 
   // ── Refs ───────────────────────────────────────────────────────────────────
   const titleInputRef = useRef<HTMLInputElement>(null)
@@ -302,6 +307,37 @@ export default function NoteEditor({
     []
   )
 
+  useEffect(() => {
+    if (!isFocusMode) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        toggleFocusMode()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isFocusMode, toggleFocusMode])
+
+  useEffect(() => {
+    if (!isFocusMode) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [isFocusMode])
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
+
   // Listen for the AI-panel event dispatched by the /ai slash command.
   // Using a DOM event decouples the Tiptap ProseMirror plugin (which runs
   // outside the React tree) from this component's setState.
@@ -324,18 +360,17 @@ export default function NoteEditor({
   if (isLoading)       return <EditorSkeleton />
   if (!note)           return <NoteNotFound />
 
-  return (
-    <div className="flex flex-col h-full overflow-hidden bg-white">
-      {/* Fixed toolbar — always visible at the top */}
-      <FixedToolbar
-        editor={editor}
-        onAIClick={() => setIsAIPanelOpen(true)}
-      />
-
-      {/* Scrollable content area */}
-      <div className="flex-1 overflow-y-auto">
-        <div className="max-w-3xl mx-auto px-8 xl:px-12 pt-10 pb-20">
-          {/* Header: title + metadata + tags */}
+  const editorShell = (
+    <div
+      className={[
+        'flex flex-col overflow-hidden bg-white',
+        isFocusMode ? 'fixed inset-0 z-9999 w-screen h-screen' : 'relative h-full',
+      ].join(' ')}  
+    >
+      
+      {/* Editor Header */}
+      <div className="shrink-0">
+        <div className="max-w-3xl mx-auto px-8 xl:px-12 pt-10">
           <EditorHeader
             note={note}
             title={localTitle}
@@ -354,17 +389,44 @@ export default function NoteEditor({
             onToggleArchive={() => onToggleArchive(note)}
             titleRef={titleInputRef}
           />
+          <div className="h-px bg-gray-100 mt-6" />
+        </div>
+      </div>
 
-          {/* Subtle separator between header and body */}
-          <div className="h-px bg-gray-100 my-6" />
+      {/* Scrollable Editor with Sticky Toolbar */}
+      <div className="flex-1 overflow-y-auto">
+        {/* Fixed Toolbar - Sticky within scroll container */}
+        <div className="sticky top-0 z-50 bg-white border-b border-gray-100">
+          <div className="max-w-3xl mx-auto px-8 xl:px-12">
+            <FixedToolbar
+              editor={editor}
+              onAIClick={() => setIsAIPanelOpen(true)}
+            />
+          </div>
+        </div>
 
-          {/* Tiptap content area */}
+        {/* Editor Content */}
+        <div className="max-w-3xl mx-auto px-8 xl:px-12 pt-8 pb-20">
           <EditorContent editor={editor} />
 
-          {/* BubbleMenu — rendered inside EditorContent's Tiptap context */}
           {editor && <FloatingToolbar editor={editor} />}
         </div>
       </div>
+
+      <button
+        type="button"
+        onClick={() => toggleFocusMode()}
+        className="absolute bottom-5 right-5 z-40 flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-600 shadow-sm transition-colors hover:bg-gray-50 hover:text-gray-900"
+        aria-label={isFocusMode ? 'Exit focus mode' : 'Enter focus mode'}
+      >
+        {isFocusMode ? (
+          <Minimize2 size={15} />
+        ) : (
+          <Maximize2 size={15} />
+        )}
+
+        {isFocusMode ? 'Exit focus' : 'Focus mode'}
+      </button>
 
       {/* ── AI Panel ───────────────────────────────────────────────────────
           Phase 10: replace this placeholder with the real <AIPanel /> component.
@@ -395,6 +457,11 @@ export default function NoteEditor({
       )}
     </div>
   )
+  if (isFocusMode && isMounted) {
+    return createPortal(editorShell, document.body)
+  }
+
+  return editorShell
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -433,7 +500,7 @@ function EditorSkeleton() {
     <div className="max-w-3xl mx-auto px-8 xl:px-12 pt-10 space-y-4">
       <Skeleton className="h-10 w-3/4 rounded-lg" />
       <Skeleton className="h-3 w-48 rounded" />
-      <div className="h-px bg-gray-100 my-6" />
+      <div className="h-px bg-gray-100 mt-6" />
       <Skeleton className="h-4 w-full rounded" />
       <Skeleton className="h-4 w-5/6 rounded" />
       <Skeleton className="h-4 w-4/6 rounded" />

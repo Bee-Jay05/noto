@@ -10,6 +10,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      zIndex: {
+        '9999': '9999',
+      },
       colors: {
         sticky: {
           yellow: '#FEF08A',

@@ -2,11 +2,19 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
 type ViewMode = 'list' | 'editor' | 'board'
+type SortOption = 'newest' | 'oldest' | 'updated' | 'alphabetical'
+type ListViewMode = 'grid' | 'compact'
 
 interface NotesStore {
   // Views
   activeView: ViewMode
   setActiveView: (view: ViewMode) => void
+
+  // List View
+  sortOption: SortOption
+  setSortOption: (sort: SortOption) => void
+  listViewMode: ListViewMode
+  setListViewMode: (mode: ListViewMode) => void
 
   // Note selection
   selectedNoteId: string | null
@@ -62,6 +70,17 @@ export const useNotesStore = create<NotesStore>()(
 
       setActiveView: (view) =>
         set({ activeView: view }),
+
+      // ───────────────────────────
+      // List View
+      // ───────────────────────────
+      sortOption: 'newest',
+      setSortOption: (sort) =>
+        set({ sortOption: sort }),
+
+      listViewMode: 'grid',
+      setListViewMode: (mode) =>
+        set({ listViewMode: mode }),
 
       // ───────────────────────────
       // Note Selection
@@ -171,6 +190,8 @@ export const useNotesStore = create<NotesStore>()(
         activeView: state.activeView,
         isSidebarOpen: state.isSidebarOpen,
         isFocusMode: state.isFocusMode,
+        sortOption: state.sortOption,
+        listViewMode: state.listViewMode,
       }),
     }
   )
