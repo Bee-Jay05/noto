@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-type ViewMode = 'list' | 'editor' | 'board'
+type ViewMode = 'list' | 'editor'
 type SortOption = 'newest' | 'oldest' | 'updated' | 'alphabetical'
 type ListViewMode = 'grid' | 'compact'
 

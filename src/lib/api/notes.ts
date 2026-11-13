@@ -51,8 +51,6 @@ export function mapNoteFields(row: NoteRow): Note {
     color: isStickyColorName(row.color) ? row.color : 'default',
     isPinned: row.isPinned ?? false,
     isArchived: row.isArchived ?? false,
-    boardColumnId: row.boardColumnId,
-    boardPosition: row.boardPosition ?? 0,
     wordCount: row.wordCount ?? 0,
     createdAt: row.createdAt!.toISOString(),
     updatedAt: row.updatedAt!.toISOString(),

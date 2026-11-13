@@ -1,5 +1,5 @@
 import type { JSONContent } from '@tiptap/core'
-import type { notes, tags, noteTags, boardColumns } from '@/lib/db/schema'
+import type { notes, tags, noteTags } from '@/lib/db/schema'
 
 export type { JSONContent }
 
@@ -12,7 +12,7 @@ export type { JSONContent }
 // compile-time error, not a silent runtime bug.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type ViewMode   = 'list' | 'editor' | 'board'
+export type ViewMode   = 'list' | 'editor'
 export type SortOption = 'newest' | 'oldest' | 'updated' | 'alphabetical'
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'error'
 export type AIAssistMode = 'continue' | 'improve'
@@ -94,9 +94,6 @@ export type NewTag     = typeof tags.$inferInsert
 
 export type NoteTag    = typeof noteTags.$inferSelect
 
-// Same Date → string correction as Note.
-export type BoardColumn = Omit<typeof boardColumns.$inferSelect, 'createdAt'> & { createdAt: string }
-export type NewBoardColumn = typeof boardColumns.$inferInsert
 
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -110,16 +107,6 @@ export type NewBoardColumn = typeof boardColumns.$inferInsert
 export type NoteWithTags = Note & {
   tags: Tag[]
 }
-
-export type ColumnWithNotes = BoardColumn & {
-  notes: NoteWithTags[]
-}
-
-export type BoardData = {
-  columns: ColumnWithNotes[]
-  unassignedNotes: NoteWithTags[] // notes with no boardColumnId
-}
-
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SECTION 4 — API OPERATION TYPES
@@ -154,7 +141,7 @@ export type UpdateNoteInput = Partial<{
 // Board drag-and-drop operations
 export type MoveNoteInput = {
   noteId: string
-  targetColumnId: string
+  targetColumnId: string | null
   newPosition: number
 }
 

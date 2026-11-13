@@ -268,8 +268,6 @@ export default function NotesPage() {
         />
       )}
 
-      {activeView === 'board' && <div>Board view coming soon</div>}
-
       {pendingDelete && (
         <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 rounded-lg border bg-background px-4 py-3 shadow-lg">
           <span className="text-sm">

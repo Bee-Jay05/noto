@@ -6,7 +6,7 @@
 // Dependencies: framer-motion, lucide-react (already in project)
 
 import { motion } from 'framer-motion'
-import { List, FileText, LayoutGrid, type LucideIcon } from 'lucide-react'
+import { List, FileText, type LucideIcon } from 'lucide-react'
 import { useNotesStore } from '@/store/notesStore'
 import type { ViewMode } from '@/types'
 
@@ -23,7 +23,6 @@ interface ViewOption {
 const VIEW_OPTIONS: readonly ViewOption[] = [
   { id: 'list',   label: 'List',   icon: List       },
   { id: 'editor', label: 'Editor', icon: FileText   },
-  { id: 'board',  label: 'Board',  icon: LayoutGrid },
 ]
 
 // Stiffer than the sidebar's spring — this pill is small and should feel

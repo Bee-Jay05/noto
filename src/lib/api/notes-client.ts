@@ -9,6 +9,7 @@
 // different runtime — keep them separate or Drizzle ends up in the client
 // bundle.
 
+import type { JSONContent } from '@tiptap/core'
 import type {
   ApiResponse,
   CreateNoteInput,
@@ -18,6 +19,15 @@ import type {
   UpdateNoteInput,
 } from '@/types'
 import { isApiError } from '@/types'
+
+export interface NoteSearchResult {
+  id: string
+  title: string
+  content: JSONContent | null
+  isPinned: boolean
+  isArchived: boolean
+  updatedAt: string | null
+}
 
 async function parseResponse<T>(res: Response): Promise<T> {
   let body: ApiResponse<T>
@@ -81,4 +91,12 @@ export async function updateNoteRequest(id: string, input: UpdateNoteInput): Pro
 export async function deleteNoteRequest(id: string): Promise<{ id: string }> {
   const res = await fetch(`/api/notes/${id}`, { method: 'DELETE' })
   return parseResponse<{ id: string }>(res)
+}
+
+export async function searchNotes(query: string): Promise<NoteSearchResult[]> {
+  const params = new URLSearchParams({ q: query })
+
+  const res = await fetch(`/api/notes/search?${params.toString()}`)
+
+  return parseResponse<NoteSearchResult[]>(res)
 }
