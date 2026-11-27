@@ -101,8 +101,6 @@ export function useCreateNote() {
         color: newNoteInput.color ?? 'default',
         isPinned: false,
         isArchived: false,
-        boardColumnId: newNoteInput.boardColumnId ?? null,
-        boardPosition: 0,
         wordCount: 0,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),

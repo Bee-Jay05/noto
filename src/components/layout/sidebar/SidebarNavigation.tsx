@@ -53,8 +53,6 @@ export default function SidebarNavigation({
 
   return (
     <nav>
-
-      {isOpen && (
         <p
           className="
             mb-2 px-3
@@ -69,7 +67,6 @@ export default function SidebarNavigation({
         >
           Workspace
         </p>
-      )}
 
       <div className="space-y-1">
 
@@ -154,11 +151,7 @@ export default function SidebarNavigation({
                       `
                   }
 
-                  ${
-                    !isOpen
-                      ? 'justify-center'
-                      : ''
-                  }
+                  
                 `}
               >
                 <Icon
@@ -171,7 +164,7 @@ export default function SidebarNavigation({
 
                 <AnimatePresence>
 
-                  {isOpen && (
+                  
                     <motion.span
                       initial={{
                         opacity: 0,
@@ -197,7 +190,7 @@ export default function SidebarNavigation({
                     >
                       {label}
                     </motion.span>
-                  )}
+                  
 
                 </AnimatePresence>
 

@@ -21,7 +21,7 @@ export default function SidebarLogo({
           group flex items-center rounded-2xl p-2
           transition-colors duration-200
           hover:bg-zinc-100/70
-          ${isOpen ? 'gap-3' : 'justify-center'}
+          gap-3
         `}
       >
         <motion.div
@@ -41,7 +41,6 @@ export default function SidebarLogo({
         </motion.div>
 
         <AnimatePresence mode="wait">
-          {isOpen && (
             <motion.div
               initial={{
                 opacity: 0,
@@ -70,7 +69,7 @@ export default function SidebarLogo({
                   text-zinc-900
                 "
               >
-                Notevo
+                Noted
               </h2>
 
               <p
@@ -83,7 +82,6 @@ export default function SidebarLogo({
                 Personal Workspace
               </p>
             </motion.div>
-          )}
         </AnimatePresence>
       </Link>
     </div>

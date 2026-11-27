@@ -7,7 +7,7 @@ import { NextRequest } from 'next/server'
 import { and, asc, desc, eq, ilike, inArray } from 'drizzle-orm'
 import { createClient } from '@/lib/supabase/server'
 import { db } from '@/lib/db'
-import { boardColumns, notes, noteTags, tags } from '@/lib/db/schema'
+import { notes, noteTags, tags } from '@/lib/db/schema'
 import { apiSuccess, apiError } from '@/lib/api/response'
 import { getAuthenticatedUser } from '@/lib/api/auth'
 import { isStickyColorName, isValidUUID, mapNoteFields, mapNoteWithTags, mapTagRow } from '@/lib/api/notes'
@@ -152,15 +152,6 @@ export async function POST(request: NextRequest) {
     }
     const color: StickyColorName = isStickyColorName(body.color) ? body.color : 'default'
 
-    // ── boardColumnId ──────────────────────────────────────────────────────
-    let boardColumnId: string | undefined
-    if (body.boardColumnId !== undefined) {
-      if (typeof body.boardColumnId !== 'string' || !isValidUUID(body.boardColumnId)) {
-        return apiError('boardColumnId must be a valid UUID', 400)
-      }
-      boardColumnId = body.boardColumnId
-    }
-
     // ── tagIds ─────────────────────────────────────────────────────────────
     let tagIds: string[] = []
     if (body.tagIds !== undefined) {
@@ -174,13 +165,6 @@ export async function POST(request: NextRequest) {
     }
 
     // ── Ownership checks — prevent cross-tenant references ──────────────────
-    if (boardColumnId) {
-      const column = await db.query.boardColumns.findFirst({
-        where: and(eq(boardColumns.id, boardColumnId), eq(boardColumns.userId, user.id)),
-        columns: { id: true },
-      })
-      if (!column) return apiError('boardColumnId does not exist or is not yours', 400)
-    }
 
     let validatedTags: Tag[] = []
     if (tagIds.length > 0) {
@@ -205,7 +189,6 @@ export async function POST(request: NextRequest) {
           title,
           content,
           color,
-          boardColumnId: boardColumnId ?? null,
         })
         .returning()
 

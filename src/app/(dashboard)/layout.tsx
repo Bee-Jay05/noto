@@ -3,6 +3,7 @@
 import { useNotesStore } from "@/store/notesStore"
 import Sidebar from "@/components/layout/sidebar/Sidebar"
 import TopNav from "@/components/layout/TopNav"
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 
 export default function DashboardLayout({
   children,
@@ -13,15 +14,18 @@ export default function DashboardLayout({
 
   return (
     <div className="flex h-screen overflow-hidden">
-      {!isFocusMode && <Sidebar />}
+      <SidebarProvider>
+        {!isFocusMode && <Sidebar />}
 
-      <div className="flex flex-col flex-1 overflow-hidden">
-        {!isFocusMode && <TopNav />}
+        <div className="flex flex-col flex-1 overflow-hidden">
+          {!isFocusMode && <TopNav />}
 
-        <main className="flex-1 overflow-auto">
-          {children}
-        </main>
-      </div>
+          <main className="flex-1 overflow-auto">
+            {children}
+          </main>
+        </div>
+      </SidebarProvider>
+      
     </div>
   )
 }

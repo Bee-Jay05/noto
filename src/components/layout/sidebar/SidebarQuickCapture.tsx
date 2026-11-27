@@ -39,7 +39,7 @@ export default function SidebarQuickCapture({
         disabled:opacity-50
         disabled:cursor-not-allowed
 
-        ${isOpen ? '' : 'justify-center'}
+        justify-center
       `}
     >
       {isCreating ? (
@@ -49,20 +49,8 @@ export default function SidebarQuickCapture({
       )}
 
       <AnimatePresence>
-        {isOpen && (
           <motion.div
-            initial={{
-              opacity: 0,
-              x: -8,
-            }}
-            animate={{
-              opacity: 1,
-              x: 0,
-            }}
-            exit={{
-              opacity: 0,
-              x: -8,
-            }}
+            
             className="
               ml-3 flex flex-1 items-center justify-between
             "
@@ -90,7 +78,7 @@ export default function SidebarQuickCapture({
               ⌘N
             </kbd>
           </motion.div>
-        )}
+        
       </AnimatePresence>
     </motion.button>
   )

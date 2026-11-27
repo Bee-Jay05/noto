@@ -19,7 +19,6 @@ export default function SidebarTags({
   isOpen,
   tags,
 }: Props) {
-  if (!isOpen) return null
 
   return (
     <section>

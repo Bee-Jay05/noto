@@ -8,7 +8,7 @@ import { NextRequest } from 'next/server'
 import { and, eq } from 'drizzle-orm'
 import { createClient } from '@/lib/supabase/server'
 import { db } from '@/lib/db'
-import { boardColumns, notes } from '@/lib/db/schema'
+import { notes } from '@/lib/db/schema'
 import { apiSuccess, apiError } from '@/lib/api/response'
 import { getAuthenticatedUser } from '@/lib/api/auth'
 import { isStickyColorName, isValidUUID, mapNoteFields, mapNoteWithTags } from '@/lib/api/notes'
@@ -106,40 +106,11 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
       update.isArchived = body.isArchived
     }
 
-    if ('boardPosition' in body) {
-      if (
-        typeof body.boardPosition !== 'number' ||
-        !Number.isInteger(body.boardPosition) ||
-        body.boardPosition < 0
-      ) {
-        return apiError('boardPosition must be a non-negative integer', 400)
-      }
-      update.boardPosition = body.boardPosition
-    }
-
     if ('wordCount' in body) {
       if (typeof body.wordCount !== 'number' || !Number.isInteger(body.wordCount) || body.wordCount < 0) {
         return apiError('wordCount must be a non-negative integer', 400)
       }
       update.wordCount = body.wordCount
-    }
-
-    if ('boardColumnId' in body) {
-      if (body.boardColumnId === null) {
-        update.boardColumnId = null
-      } else {
-        if (typeof body.boardColumnId !== 'string' || !isValidUUID(body.boardColumnId)) {
-          return apiError('boardColumnId must be a valid UUID or null', 400)
-        }
-
-        const column = await db.query.boardColumns.findFirst({
-          where: and(eq(boardColumns.id, body.boardColumnId), eq(boardColumns.userId, user.id)),
-          columns: { id: true },
-        })
-        if (!column) return apiError('boardColumnId does not exist or is not yours', 400)
-
-        update.boardColumnId = body.boardColumnId
-      }
     }
 
     if (Object.keys(update).length === 0) {

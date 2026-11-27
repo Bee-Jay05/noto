@@ -6,6 +6,14 @@ import { ChevronLeft, X } from 'lucide-react'
 import { useNotesStore } from '@/store/notesStore'
 import { createClient } from '@/lib/supabase/client'
 import type { User } from '@supabase/supabase-js'
+import { SidebarTrigger } from '@/components/ui/sidebar'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+} from "@/components/ui/sidebar"
 
 import SidebarLogo from './SidebarLogo'
 import SidebarNavigation from './SidebarNavigation'
@@ -23,9 +31,6 @@ const poppins = Poppins({
   variable: '--font-poppins',
 })
 
-const W_OPEN = 280
-const W_COLLAPSED = 72
-
 const SPRING: import('framer-motion').Transition = {
   type: 'spring',
   stiffness: 260,
@@ -33,7 +38,7 @@ const SPRING: import('framer-motion').Transition = {
   mass: 0.9
 }
 
-export default function Sidebar({
+export default function AppSidebar({
   tags = [],
   recentNotes = [],
 }) {
@@ -75,50 +80,54 @@ export default function Sidebar({
 
   const content = (
     <div className="flex h-full flex-col">
-
-      <SidebarLogo
-        isOpen={isSidebarOpen}
-        onNavigate={() => {
-          resetFilters()
-          setActiveView('list')
-        }}
-      />
-
-      <div className="flex-1 overflow-y-auto px-3 py-4">
-
-        <SidebarNavigation
+      <SidebarHeader>
+        <SidebarLogo
           isOpen={isSidebarOpen}
+          onNavigate={() => {
+            resetFilters()
+            setActiveView('list')
+          }}
         />
+      </SidebarHeader>
 
-        <div className="mt-6">
-          <SidebarQuickCapture
+      
+      <SidebarContent>
+        <div className="flex-1 overflow-y-auto px-3 py-4">
+
+          <SidebarNavigation
             isOpen={isSidebarOpen}
-            onOpen={() => {
-              if (createNoteAction) {
-                createNoteAction()
-              } else {
-                setIsQuickCaptureOpen(true)
-              }
-            }}
-            isCreating={isCreatingNote}
           />
-        </div>
 
-        <div className="mt-8">
-          <SidebarRecentNotes
-            isOpen={isSidebarOpen}
-            notes={recentNotes}
-          />
-        </div>
+          <div className="mt-6">
+            <SidebarQuickCapture
+              isOpen={isSidebarOpen}
+              onOpen={() => {
+                if (createNoteAction) {
+                  createNoteAction()
+                } else {
+                  setIsQuickCaptureOpen(true)
+                }
+              }}
+              isCreating={isCreatingNote}
+            />
+          </div>
 
-        <div className="mt-8">
-          <SidebarTags
-            isOpen={isSidebarOpen}
-            tags={tags}
-          />
-        </div>
+          <div className="mt-8">
+            <SidebarRecentNotes
+              isOpen={isSidebarOpen}
+              notes={recentNotes}
+            />
+          </div>
 
-      </div>
+          <div className="mt-8">
+            <SidebarTags
+              isOpen={isSidebarOpen}
+              tags={tags}
+            />
+          </div>
+
+        </div>
+      </SidebarContent>
 
       <SidebarUserMenu
         user={user}
@@ -129,16 +138,11 @@ export default function Sidebar({
   )
 
   return (
-    <>
+    <Sidebar>
       {/* Desktop */}
       <div className={cn("relative hidden h-full lg:block font-poppins", poppins.className)}>
 
         <motion.aside
-          animate={{
-            width: isSidebarOpen
-              ? W_OPEN
-              : W_COLLAPSED,
-          }}
           transition={SPRING}
           className="
             relative
@@ -158,8 +162,8 @@ export default function Sidebar({
           whileTap={{ scale: 0.94 }}
           className="
             absolute
-            -right-4
-            top-6
+            -right-10
+            top-2
             z-20
 
             flex h-8 w-8 items-center justify-center
@@ -175,19 +179,7 @@ export default function Sidebar({
             hover:shadow-lg
           "
         >
-          <motion.div
-            animate={{
-              rotate: isSidebarOpen ? 0 : 180,
-            }}
-            transition={{
-              duration: 0.2,
-            }}
-          >
-            <ChevronLeft
-              size={16}
-              className="text-zinc-600"
-            />
-          </motion.div>
+          <SidebarTrigger />
         </motion.button>
 
       </div>
@@ -261,6 +253,6 @@ export default function Sidebar({
         onSave={handleQuickCapture}
         captureRef={captureRef}
       />
-    </>
+    </ Sidebar>
   )
 }

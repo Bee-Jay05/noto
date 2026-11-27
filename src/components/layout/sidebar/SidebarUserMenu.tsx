@@ -64,7 +64,7 @@ export default function SidebarUserMenu({
           flex items-center rounded-2xl
           p-2 transition-colors duration-200
           hover:bg-zinc-100/80
-          ${isOpen ? 'gap-3' : 'justify-center'}
+          gap-3
         `}
       >
         <div
@@ -90,7 +90,6 @@ export default function SidebarUserMenu({
         </div>
 
         <AnimatePresence mode="wait">
-          {isOpen && (
             <motion.div
               initial={{
                 opacity: 0,
@@ -145,7 +144,6 @@ export default function SidebarUserMenu({
                 <LogOut size={16} />
               </button>
             </motion.div>
-          )}
         </AnimatePresence>
       </motion.div>
     </div>
