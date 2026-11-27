@@ -56,6 +56,7 @@ import EditorHeader from './editor/EditorHeader'
 import FixedToolbar from './editor/FixedToolbar'
 import FloatingToolbar from './editor/FloatingToolbar'
 import type { NoteWithTags } from '@/types'
+import AIPanel from './editor/AIPanel'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Lowlight — `common` registers ~30 languages (~80 KB) instead of the full
@@ -434,26 +435,12 @@ export default function NoteEditor({
           the editor without pushing content.
       ──────────────────────────────────────────────────────────────────────── */}
       {isAIPanelOpen && (
-        <div
-          className="absolute inset-y-0 right-0 w-80 bg-white border-l border-gray-100
-            shadow-[-8px_0_32px_rgba(0,0,0,0.06)] flex flex-col z-30"
-        >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-            <span className="text-sm font-medium text-gray-900">AI Assistant</span>
-            <button
-              onClick={() => setIsAIPanelOpen(false)}
-              className="text-gray-400 hover:text-gray-700 transition-colors"
-              aria-label="Close AI panel"
-            >
-              ×
-            </button>
-          </div>
-          <div className="flex-1 flex items-center justify-center p-6">
-            <p className="text-sm text-gray-400 text-center">
-              AI panel — Phase 10
-            </p>
-          </div>
-        </div>
+        <AIPanel
+          key={note.id}
+          noteId={note.id}
+          editor={editor}
+          onClose={() => setIsAIPanelOpen(false)}
+        />
       )}
     </div>
   )

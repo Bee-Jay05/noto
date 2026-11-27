@@ -1,5 +1,15 @@
 import { relations } from 'drizzle-orm'
-import { pgTable, uuid, text, boolean, integer, jsonb, timestamp, primaryKey } from 'drizzle-orm/pg-core'
+import {
+  pgTable,
+  uuid,
+  text,
+  boolean,
+  integer,
+  jsonb,
+  timestamp,
+  date,
+  primaryKey,
+} from 'drizzle-orm/pg-core'
 
 export const notes = pgTable('notes', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -9,8 +19,6 @@ export const notes = pgTable('notes', {
   color: text('color').default('#FAFAFA'),// Sticky note color
   isPinned: boolean('is_pinned').default(false),
   isArchived: boolean('is_archived').default(false),
-  boardColumnId: uuid('board_column_id'), // FK → board_columns.id
-  boardPosition: integer('board_position').default(0),
   wordCount: integer('word_count').default(0),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
@@ -37,15 +45,6 @@ export const noteTags = pgTable(
   (t) => ({ pk: primaryKey({ columns: [t.noteId, t.tagId] }) })
 )
 
-export const boardColumns = pgTable('board_columns', {
-  id: uuid('id').primaryKey().defaultRandom(),
-  userId: uuid('user_id').notNull(),
-  title: text('title').notNull(),
-  position: integer('position').notNull(),
-  color: text('color').default('#f1f5f9'),
-  createdAt: timestamp('created_at').notNull().defaultNow(),
-})
-
 export const notesRelations = relations(notes, ({ many }) => ({
   noteTags: many(noteTags),
 }))
@@ -58,3 +57,16 @@ export const noteTagsRelations = relations(noteTags, ({ one }) => ({
   note: one(notes, { fields: [noteTags.noteId], references: [notes.id] }),
   tag: one(tags, { fields: [noteTags.tagId], references: [tags.id] }),
 }))
+
+export const aiUsage = pgTable(
+  'ai_usage',
+  {
+    userId: uuid('user_id').notNull(),
+    date: date('date', { mode: 'string' }).notNull(),
+    count: integer('count').notNull().default(0),
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+  },
+  (t) => ({
+    pk: primaryKey({ columns: [t.userId, t.date] }),
+  })
+)

@@ -11,6 +11,7 @@ import { Search, Plus, Menu, ChevronRight, Loader2 } from 'lucide-react'
 import { useNotesStore } from '@/store/notesStore'
 import type { Tag, ViewMode } from '@/types'
 import ViewToggle from './ViewToggle'
+import { Input } from '../ui/input'
 
 const SPRING_SNAPPY = { type: 'spring', stiffness: 420, damping: 26 } as const
 
@@ -238,22 +239,27 @@ interface SearchTriggerProps {
 
 function SearchTrigger({ onClick, className = '' }: SearchTriggerProps) {
   return (
-    <button
-      onClick={onClick}
-      className={`flex items-center gap-2.5 px-3  rounded-lg
-        bg-gray-50 border border-gray-200/70 text-left
-        hover:bg-gray-100 hover:border-gray-300/80
-        transition-colors duration-150 ${className}`}
-    >
-      <Search size={13} strokeWidth={2} className="text-gray-400 shrink-0" />
-      <span className="text-sm text-gray-400 flex-1 truncate">Search notes...</span>
+    <div className={`relative ${className}`}>
+      <Search
+        size={13}
+        strokeWidth={2}
+        className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-gray-400"
+      />
+      <Input
+        readOnly
+        aria-label="Search notes"
+        placeholder="Search notes..."
+        onClick={onClick}
+        onFocus={onClick}
+        className="cursor-pointer bg-gray-50 pl-9 pr-12 text-sm text-gray-700 placeholder:text-gray-400 hover:border-gray-300/80 hover:bg-gray-100"
+      />
       <kbd
-        className="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-md
-          bg-white border border-gray-200 text-[11px] font-mono text-gray-400 shrink-0"
+        className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 items-center rounded-md
+          border border-gray-200 bg-white px-1.5 py-0.5 font-mono text-[11px] text-gray-400 md:inline-flex"
       >
         ⌘K
       </kbd>
-    </button>
+    </div>
   )
 }
 
