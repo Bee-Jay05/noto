@@ -25,16 +25,15 @@ export default function SidebarQuickCapture({
         flex h-10 w-full items-center gap-3
         rounded-[10px]
 
-        bg-zinc-900
+        bg-[#B0C4F2]
         px-3
 
-        text-white
+        text-[#1F2A3A]
 
         shadow-sm
         transition-all duration-200
 
-        hover:bg-zinc-800
-        hover:shadow-md
+        hover:bg-[#A2D6F0]
 
         disabled:opacity-50
         disabled:cursor-not-allowed

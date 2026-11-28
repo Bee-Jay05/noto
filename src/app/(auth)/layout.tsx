@@ -39,7 +39,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       {/* p-3 creates a floating-card gap around the dark panel.               */}
       {/* rounded-3xl gives it a clean inset-card feel against white.          */}
       <div className="hidden lg:block flex-1 p-3">
-        <div className="relative w-full h-full bg-[#f5f5f5] rounded-3xl overflow-hidden border border-black/5">
+        <div className="relative w-full h-full bg-[#F3F5F7] rounded-3xl overflow-hidden border border-[#B0C4F2]/40">
           <div className="absolute inset-0 bg-linear-to-b from-white/5 to-black/10" />
           <AuthSlideshow />
         </div>

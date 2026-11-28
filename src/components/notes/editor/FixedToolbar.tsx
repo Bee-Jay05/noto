@@ -155,7 +155,7 @@ export default function FixedToolbar({ editor, onAIClick }: FixedToolbarProps) {
 
       <button
         onClick={onAIClick}
-        className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-3 text-[11px] font-bold text-violet-700 shadow-[0_3px_10px_rgba(124,58,237,0.08)] transition-all hover:border-violet-300 hover:bg-violet-100"
+        className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#B0C4F2] bg-[#FDE690]/70 px-3 text-[11px] font-bold text-[#1F2A3A] shadow-[0_3px_10px_rgba(176,196,242,0.18)] transition-all hover:border-[#A2D6F0] hover:bg-[#FDE690]"
       >
         <Sparkles size={13} strokeWidth={1.9} />
         AI

@@ -224,7 +224,7 @@ export default function AIPanel({
   }
 
   return (
-    <aside className="absolute inset-y-0 right-0 z-40 flex w-90 max-w-[calc(100%-24px)] flex-col border-l border-zinc-200/80 bg-white shadow-[-16px_0_40px_rgba(24,24,27,0.10)] backdrop-blur-xl">
+    <aside className="absolute inset-y-0 right-0 z-40 flex w-90 max-w-[calc(100%-24px)] flex-col border-l border-[#F3F5F7] bg-[#FEF9F6] shadow-[-16px_0_40px_rgba(31,42,58,0.10)] backdrop-blur-xl">
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
         <div className="flex items-center gap-2">
           <Sparkles size={16} className="text-violet-500" />
@@ -285,8 +285,8 @@ export default function AIPanel({
                     onClick={() => setActiveAction(action.id)}
                     className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
                       activeAction === action.id
-                        ? 'border-violet-300 bg-violet-50'
-                        : 'border-gray-200 hover:border-violet-200 hover:bg-violet-50/50'
+                        ? 'border-[#B0C4F2] bg-[#A2D6F0]/35'
+                        : 'border-[#F3F5F7] hover:border-[#B0C4F2] hover:bg-[#A2D6F0]/20'
                     }`}
                   >
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
@@ -336,7 +336,7 @@ export default function AIPanel({
             type="button"
             onClick={handleWritingAction}
             disabled={isWriting || !selectedText.trim()}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#B0C4F2] px-4 py-3 text-sm font-medium text-[#1F2A3A] transition-colors hover:bg-[#A2D6F0] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isWriting ? (
               <>

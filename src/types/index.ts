@@ -32,13 +32,13 @@ export const STICKY_COLORS: Record<
   StickyColorName,
   { bg: string; shadow: string; text: string }
 > = {
-  yellow:  { bg: '#FEF08A', shadow: 'rgba(250, 204, 21, 0.4)',  text: '#713f12' },
-  green:   { bg: '#BBF7D0', shadow: 'rgba(74, 222, 128, 0.4)',  text: '#14532d' },
-  blue:    { bg: '#BAE6FD', shadow: 'rgba(56, 189, 248, 0.4)',  text: '#0c4a6e' },
-  pink:    { bg: '#FBCFE8', shadow: 'rgba(244, 114, 182, 0.4)', text: '#831843' },
-  purple:  { bg: '#E9D5FF', shadow: 'rgba(167, 139, 250, 0.4)', text: '#4c1d95' },
-  orange:  { bg: '#FED7AA', shadow: 'rgba(251, 146, 60, 0.4)',  text: '#7c2d12' },
-  default: { bg: '#FAFAFA', shadow: 'rgba(0, 0, 0, 0.08)',      text: '#111827' },
+  yellow:  { bg: '#FDE690', shadow: 'rgba(253, 230, 144, 0.45)', text: '#1F2A3A' },
+  green:   { bg: '#A2D6F0', shadow: 'rgba(162, 214, 240, 0.4)',  text: '#1F2A3A' },
+  blue:    { bg: '#B0C4F2', shadow: 'rgba(176, 196, 242, 0.4)',  text: '#1F2A3A' },
+  pink:    { bg: '#FEF9F6', shadow: 'rgba(31, 42, 58, 0.08)',    text: '#1F2A3A' },
+  purple:  { bg: '#A2D6F0', shadow: 'rgba(162, 214, 240, 0.4)',  text: '#1F2A3A' },
+  orange:  { bg: '#FDE690', shadow: 'rgba(253, 230, 144, 0.45)', text: '#1F2A3A' },
+  default: { bg: '#F3F5F7', shadow: 'rgba(31, 42, 58, 0.08)',    text: '#1F2A3A' },
 }
 
 // `as const` makes this a readonly tuple of literal types, not just string[].

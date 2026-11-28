@@ -147,7 +147,7 @@ export default function AppSidebar({
             h-full
             overflow-hidden
             border-r border-zinc-200/70
-            bg-[#F8F8F5]
+            bg-[#FEF9F6]
             shadow-[1px_0_0_rgba(24,24,27,0.025)]
           "
         >
@@ -188,7 +188,7 @@ export default function AppSidebar({
 
                 border-r border-zinc-200
 
-                bg-[#F8F8F5]
+                bg-[#FEF9F6]
 
                 shadow-2xl
               "

@@ -152,7 +152,7 @@ export function NoteCard({
       <>
         <Card
           onClick={onEdit}
-          className="group relative cursor-pointer overflow-visible rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-[0_1px_2px_rgba(24,24,27,0.02),0_8px_24px_rgba(24,24,27,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300/90 hover:shadow-[0_2px_4px_rgba(24,24,27,0.03),0_14px_32px_rgba(24,24,27,0.08)]"
+          className="group relative cursor-pointer overflow-visible rounded-2xl border border-[#F3F5F7] bg-[#FEF9F6] p-0 shadow-[0_1px_2px_rgba(31,42,58,0.02),0_8px_24px_rgba(31,42,58,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B0C4F2] hover:shadow-[0_2px_4px_rgba(31,42,58,0.03),0_14px_32px_rgba(31,42,58,0.08)]"
         >
           <div
             className="absolute inset-y-3 left-0 w-0.75 rounded-r-full"
@@ -286,7 +286,7 @@ export function NoteCard({
     <>
       <Card
         onClick={onEdit}
-        className="group relative min-h-48 cursor-pointer overflow-visible rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-[0_1px_2px_rgba(24,24,27,0.02),0_10px_28px_rgba(24,24,27,0.055)] transition-all duration-200 hover:-translate-y-1 hover:border-zinc-300/90 hover:shadow-[0_2px_4px_rgba(24,24,27,0.03),0_18px_38px_rgba(24,24,27,0.10)]"
+        className="group relative min-h-48 cursor-pointer overflow-visible rounded-2xl border border-[#F3F5F7] bg-[#FEF9F6] p-0 shadow-[0_1px_2px_rgba(31,42,58,0.02),0_10px_28px_rgba(31,42,58,0.055)] transition-all duration-200 hover:-translate-y-1 hover:border-[#B0C4F2] hover:shadow-[0_2px_4px_rgba(31,42,58,0.03),0_18px_38px_rgba(31,42,58,0.10)]"
       >
         <div
           className="absolute inset-x-5 top-0 h-0.75 rounded-b-full opacity-90"

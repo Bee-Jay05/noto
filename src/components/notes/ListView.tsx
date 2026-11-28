@@ -174,7 +174,7 @@ export default function ListView({
               onClick={() => setListViewMode('grid')}
               className={`flex size-9 items-center justify-center rounded-lg transition-all ${
                 listViewMode === 'grid'
-                  ? 'bg-zinc-900 text-white shadow-[0_4px_10px_rgba(24,24,27,0.22)]'
+                  ? 'bg-[#B0C4F2] text-[#1F2A3A] shadow-[0_4px_10px_rgba(176,196,242,0.32)]'
                   : 'text-zinc-400 hover:bg-zinc-50 hover:text-zinc-700'
               }`}
             >
@@ -188,7 +188,7 @@ export default function ListView({
               onClick={() => setListViewMode('compact')}
               className={`flex size-9 items-center justify-center rounded-lg transition-all ${
                 listViewMode === 'compact'
-                  ? 'bg-zinc-900 text-white shadow-[0_4px_10px_rgba(24,24,27,0.22)]'
+                  ? 'bg-[#B0C4F2] text-[#1F2A3A] shadow-[0_4px_10px_rgba(176,196,242,0.32)]'
                   : 'text-zinc-400 hover:bg-zinc-50 hover:text-zinc-700'
               }`}
             >

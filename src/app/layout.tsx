@@ -22,7 +22,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={cn("h-full", poppins.className)}>
-      <body className="min-h-screen bg-[#FAFAF7] antialiased">
+      <body className="min-h-screen bg-[#FEF9F6] antialiased">
         <Providers>
           {children}
         </Providers>

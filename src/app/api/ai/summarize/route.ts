@@ -69,10 +69,9 @@ export async function POST(request: NextRequest) {
       ? `${noteText.slice(0, 12000)}…`
       : noteText
 
-    const stream = await genAI.models.generateContentStream(
-      {
-        model: 'gemini-flash-lite-latest',
-        contents: `Summarize this note for its owner. Be concise, accurate, and useful.
+    const stream = await genAI.models.generateContentStream({
+      model: 'gemini-flash-lite-latest',
+      contents: `Summarize this note for its owner. Be concise, accurate, and useful.
 
 Rules:
 - Preserve important facts and main ideas.
@@ -84,16 +83,11 @@ Title: ${note.title}
 
 Content:
 ${truncatedNoteText}`,
-        config: {
-          temperature: 0.2,
-          maxOutputTokens: 700,
-        },
+      config: {
+        temperature: 0.2,
+        maxOutputTokens: 700,
       },
-      {
-        timeout_ms: 25000,
-        retries: 0,
-      }
-    )
+    })
 
     const encoder = new TextEncoder()
     const readable = new ReadableStream({

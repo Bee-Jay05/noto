@@ -140,10 +140,10 @@ export default function SidebarNavigation({
                   ${
                     isActive
                       ? `
-                        border border-[#3A8C70]/60
-                        bg-[linear-gradient(135deg,#3E9777_0%,#397F64_100%)]
-                        text-[#FFFFFF]
-                        shadow-[0_4px_12px_rgba(57,127,100,0.16),inset_0_1px_0_rgba(255,255,255,0.12)]
+                        border border-[#B0C4F2]/80
+                        bg-[#B0C4F2]
+                        text-zinc-900
+                        shadow-[0_4px_12px_rgba(176,196,242,0.28),inset_0_1px_0_rgba(255,255,255,0.35)]
                       `
                       : `
                         text-zinc-600

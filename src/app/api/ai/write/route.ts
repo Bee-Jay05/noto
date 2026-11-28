@@ -118,10 +118,9 @@ export async function POST(request: NextRequest) {
         ? `${ACTION_INSTRUCTIONS[action]} The requested tone is: ${tone}.`
         : ACTION_INSTRUCTIONS[action]
 
-    const stream = await genAI.models.generateContentStream(
-      {
-        model: 'gemini-flash-lite-latest',
-        contents: `You are a writing assistant inside a note-taking app.
+    const stream = await genAI.models.generateContentStream({
+      model: 'gemini-flash-lite-latest',
+      contents: `You are a writing assistant inside a note-taking app.
 
 Task:
 ${instruction}
@@ -133,16 +132,11 @@ Rules:
 
 Text:
 ${body.text}`,
-        config: {
-          temperature: action === 'continue' ? 0.5 : 0.25,
-          maxOutputTokens: 1000,
-        },
+      config: {
+        temperature: action === 'continue' ? 0.5 : 0.25,
+        maxOutputTokens: 1000,
       },
-      {
-        timeout_ms: 25000,
-        retries: 0,
-      }
-    )
+    })
 
     const encoder = new TextEncoder()
     const readable = new ReadableStream({

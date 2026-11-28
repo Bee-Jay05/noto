@@ -116,7 +116,7 @@ export default function TopNav({
   }, [setIsSearchOpen, handleNewNote])
 
   return (
-    <header className="h-15 shrink-0 flex items-center gap-3 px-4 lg:px-5 bg-white/95 backdrop-blur-xl border-b border-zinc-200/70 shadow-[0_1px_8px_rgba(24,24,27,0.025)]">
+    <header className="h-15 shrink-0 flex items-center gap-3 px-4 lg:px-5 bg-[#FEF9F6]/95 backdrop-blur-xl border-b border-[#F3F5F7] shadow-[0_1px_8px_rgba(31,42,58,0.025)]">
       {/* ── Left: mobile menu trigger + breadcrumb ─────────────────────── */}
       <div className="flex items-center gap-2 min-w-0 flex-1">
         <button
@@ -292,9 +292,9 @@ function NewNoteButton({ onClick, loading }: NewNoteButtonProps) {
       disabled={loading}
       aria-label="New note"
       className="flex h-9 items-center gap-1.5 px-3.5 rounded-[10px]
-        border border-[#3A8C70]/70 bg-[linear-gradient(135deg,#3E9777_0%,#397F64_100%)] text-white text-[13px] font-semibold
-        shadow-[0_5px_16px_rgba(57,127,100,0.20),0_1px_2px_rgba(30,78,61,0.12),inset_0_1px_0_rgba(255,255,255,0.16)]
-        hover:-translate-y-px hover:shadow-[0_7px_20px_rgba(57,127,100,0.28),0_2px_4px_rgba(30,78,61,0.10)]
+        border border-[#9CAFE0]/70 bg-[linear-gradient(135deg,#B0C4F2_0%,#A2D6F0_100%)] text-[#1F2A3A] text-[13px] font-semibold
+        shadow-[0_5px_16px_rgba(176,196,242,0.28),0_1px_2px_rgba(31,42,58,0.10),inset_0_1px_0_rgba(255,255,255,0.28)]
+        hover:-translate-y-px hover:shadow-[0_7px_20px_rgba(176,196,242,0.38),0_2px_4px_rgba(31,42,58,0.10)]
         disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0
         transition-all duration-200 shrink-0"
     >
