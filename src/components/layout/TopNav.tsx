@@ -7,11 +7,12 @@
 
 import { useCallback, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Search, Plus, Menu, ChevronRight, Loader2 } from 'lucide-react'
+import { Search, Plus, PanelLeft, ChevronRight, Loader2 } from 'lucide-react'
 import { useNotesStore } from '@/store/notesStore'
 import type { Tag, ViewMode } from '@/types'
 import ViewToggle from './ViewToggle'
 import { Input } from '../ui/input'
+import { SidebarTrigger } from '../ui/sidebar'
 
 const SPRING_SNAPPY = { type: 'spring', stiffness: 420, damping: 26 } as const
 
@@ -69,9 +70,10 @@ export default function TopNav({
   const setSelectedNoteId    = useNotesStore((s) => s.setSelectedNoteId)
   const setIsSearchOpen      = useNotesStore((s) => s.setIsSearchOpen)
   const clearTagFilters      = useNotesStore((s) => s.clearTagFilters)
-  const toggleSidebar        = useNotesStore((s) => s.toggleSidebar)
+  const isSidebarOpen       = useNotesStore((s) => s.isSidebarOpen)
   const createNoteAction     = useNotesStore((s) => s.createNoteAction)
   const isCreatingNoteStore  = useNotesStore((s) => s.isCreatingNote)
+  const toggleSidebar        = useNotesStore((s) => s.toggleSidebar)
 
   const handleNewNote = useCallback(() => {
     // Priority: use prop callback if provided, otherwise use store action
@@ -114,26 +116,34 @@ export default function TopNav({
   }, [setIsSearchOpen, handleNewNote])
 
   return (
-    <header className="h-14 shrink-0 flex items-center gap-3 px-4 lg:px-6 bg-white border-b border-gray-100">
+    <header className="h-15 shrink-0 flex items-center gap-3 px-4 lg:px-5 bg-white/95 backdrop-blur-xl border-b border-zinc-200/70 shadow-[0_1px_8px_rgba(24,24,27,0.025)]">
       {/* ── Left: mobile menu trigger + breadcrumb ─────────────────────── */}
-      <div className="flex items-center gap-3 min-w-0 flex-1">
+      <div className="flex items-center gap-2 min-w-0 flex-1">
         <button
           onClick={toggleSidebar}
-          aria-label="Open menu"
-          className="lg:hidden -ml-1 p-1.5 rounded-lg text-gray-400
-            hover:bg-gray-50 hover:text-gray-700 transition-colors duration-150"
+          aria-label={isSidebarOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isSidebarOpen}
+          className="lg:hidden flex size-9 shrink-0 items-center justify-center rounded-[10px] border border-zinc-200/80 bg-white text-zinc-500 shadow-[0_1px_3px_rgba(24,24,27,0.06)] hover:border-zinc-300/80 hover:bg-zinc-50 hover:text-zinc-900 active:scale-[0.96] transition-all duration-150"
         >
-          <Menu size={16} strokeWidth={1.8} />
+          <PanelLeft size={17} strokeWidth={1.8} />
         </button>
 
-        <Breadcrumb
-          activeView={activeView}
-          activeTagFilters={activeTagFilters}
-          tags={tags}
-          noteTitle={title}
-          onGoToList={() => setActiveView('list')}
-          onClearTagFilters={clearTagFilters}
+        <SidebarTrigger
+          aria-label={isSidebarOpen ? 'Close sidebar' : 'Open sidebar'}
+          aria-expanded={isSidebarOpen}
+          className="hidden lg:flex size-9 shrink-0 rounded-[10px] border border-zinc-200/80 bg-white text-zinc-500 shadow-[0_1px_3px_rgba(24,24,27,0.06)] hover:border-zinc-300/80 hover:bg-zinc-50 hover:text-zinc-900 active:scale-[0.96] transition-all duration-150"
         />
+
+        <div className="min-w-0">
+          <Breadcrumb
+            activeView={activeView}
+            activeTagFilters={activeTagFilters}
+            tags={tags}
+            noteTitle={title}
+            onGoToList={() => setActiveView('list')}
+            onClearTagFilters={clearTagFilters}
+          />
+        </div>
       </div>
 
       {/* ── Middle: search trigger (sm and up) ─────────────────────────── */}
@@ -146,8 +156,7 @@ export default function TopNav({
         <button
           onClick={() => setIsSearchOpen(true)}
           aria-label="Search notes"
-          className="sm:hidden p-1.5 rounded-lg text-gray-400
-            hover:bg-gray-50 hover:text-gray-700 transition-colors duration-150"
+          className="sm:hidden flex size-9 items-center justify-center rounded-[10px] border border-zinc-200/80 bg-white text-zinc-500 shadow-[0_1px_3px_rgba(24,24,27,0.06)] hover:border-zinc-300/80 hover:bg-zinc-50 hover:text-zinc-900 transition-all duration-150"
         >
           <Search size={16} strokeWidth={1.8} />
         </button>
@@ -225,7 +234,9 @@ function Breadcrumb({
     )
   }
 
-  return <span className="text-sm font-medium text-gray-900">All Notes</span>
+  return (
+    <span className="truncate text-sm font-medium text-zinc-900">All Notes</span>
+  )
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -243,7 +254,7 @@ function SearchTrigger({ onClick, className = '' }: SearchTriggerProps) {
       <Search
         size={13}
         strokeWidth={2}
-        className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-gray-400"
+        className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-zinc-400"
       />
       <Input
         readOnly
@@ -251,11 +262,10 @@ function SearchTrigger({ onClick, className = '' }: SearchTriggerProps) {
         placeholder="Search notes..."
         onClick={onClick}
         onFocus={onClick}
-        className="cursor-pointer bg-gray-50 pl-9 pr-12 text-sm text-gray-700 placeholder:text-gray-400 hover:border-gray-300/80 hover:bg-gray-100"
+        className="h-9 cursor-pointer rounded-[10px] border-zinc-200/80 bg-zinc-50/80 pl-9 pr-12 text-[13px] text-zinc-700 shadow-[0_1px_2px_rgba(24,24,27,0.025)] placeholder:text-zinc-400 hover:border-zinc-300/90 hover:bg-white hover:shadow-[0_2px_8px_rgba(24,24,27,0.055)]"
       />
       <kbd
-        className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 items-center rounded-md
-          border border-gray-200 bg-white px-1.5 py-0.5 font-mono text-[11px] text-gray-400 md:inline-flex"
+        className="pointer-events-none absolute right-2 top-1/2 hidden h-5 -translate-y-1/2 items-center rounded-md border border-zinc-200/90 bg-white px-1.5 font-mono text-[10px] text-zinc-400 shadow-[0_1px_2px_rgba(24,24,27,0.04)] md:inline-flex"
       >
         ⌘K
       </kbd>
@@ -281,11 +291,12 @@ function NewNoteButton({ onClick, loading }: NewNoteButtonProps) {
       onClick={onClick}
       disabled={loading}
       aria-label="New note"
-      className="flex items-center gap-1.5 h-8 px-3 rounded-lg
-        bg-gray-900 text-white text-sm font-medium
-        hover:shadow-[0_4px_14px_rgba(0,0,0,0.18)]
-        disabled:opacity-60 disabled:cursor-not-allowed
-        transition-shadow duration-200 shrink-0"
+      className="flex h-9 items-center gap-1.5 px-3.5 rounded-[10px]
+        border border-[#3A8C70]/70 bg-[linear-gradient(135deg,#3E9777_0%,#397F64_100%)] text-white text-[13px] font-semibold
+        shadow-[0_5px_16px_rgba(57,127,100,0.20),0_1px_2px_rgba(30,78,61,0.12),inset_0_1px_0_rgba(255,255,255,0.16)]
+        hover:-translate-y-px hover:shadow-[0_7px_20px_rgba(57,127,100,0.28),0_2px_4px_rgba(30,78,61,0.10)]
+        disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0
+        transition-all duration-200 shrink-0"
     >
       {loading ? (
         <Loader2 size={13} className="animate-spin" />

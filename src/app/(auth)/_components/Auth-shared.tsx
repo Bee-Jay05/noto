@@ -10,7 +10,7 @@ import Image from 'next/image'
 export function AppLogo() {
   return (
     <Image
-      src="/noted_logo_transparent.png"
+      src="/noted_logo_white.png"
       alt="Noted"
       width={180}
       height={70}

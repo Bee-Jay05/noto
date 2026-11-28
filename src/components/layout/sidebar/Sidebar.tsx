@@ -6,7 +6,6 @@ import { ChevronLeft, X } from 'lucide-react'
 import { useNotesStore } from '@/store/notesStore'
 import { createClient } from '@/lib/supabase/client'
 import type { User } from '@supabase/supabase-js'
-import { SidebarTrigger } from '@/components/ui/sidebar'
 import {
   Sidebar,
   SidebarContent,
@@ -91,13 +90,13 @@ export default function AppSidebar({
 
       
       <SidebarContent>
-        <div className="flex-1 overflow-y-auto px-3 py-4">
+        <div className="flex-1 overflow-y-auto px-3 pb-4 pt-3.5">
 
           <SidebarNavigation
             isOpen={isSidebarOpen}
           />
 
-          <div className="mt-6">
+          <div className="mt-4">
             <SidebarQuickCapture
               isOpen={isSidebarOpen}
               onOpen={() => {
@@ -111,14 +110,14 @@ export default function AppSidebar({
             />
           </div>
 
-          <div className="mt-8">
+          <div className="mt-5">
             <SidebarRecentNotes
               isOpen={isSidebarOpen}
               notes={recentNotes}
             />
           </div>
 
-          <div className="mt-8">
+          <div className="mt-5">
             <SidebarTags
               isOpen={isSidebarOpen}
               tags={tags}
@@ -148,38 +147,12 @@ export default function AppSidebar({
             h-full
             overflow-hidden
             border-r border-zinc-200/70
-            bg-[#FCFCF9]
-            shadow-[1px_0_0_rgba(0,0,0,0.03)]
+            bg-[#F8F8F5]
+            shadow-[1px_0_0_rgba(24,24,27,0.025)]
           "
         >
           {content}
         </motion.aside>
-
-        <motion.button
-          onClick={toggleSidebar}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.94 }}
-          className="
-            absolute
-            -right-10
-            top-2
-            z-20
-
-            flex h-8 w-8 items-center justify-center
-
-            rounded-full
-
-            border border-zinc-200
-            bg-white
-
-            shadow-md
-            transition-all duration-200
-
-            hover:shadow-lg
-          "
-        >
-          <SidebarTrigger />
-        </motion.button>
 
       </div>
 
@@ -211,11 +184,11 @@ export default function AppSidebar({
               transition={SPRING}
               className="
                 relative
-                w-70
+                w-[18rem]
 
                 border-r border-zinc-200
 
-                bg-[#FCFCF9]
+                bg-[#F8F8F5]
 
                 shadow-2xl
               "
@@ -223,13 +196,13 @@ export default function AppSidebar({
               <button
                 onClick={toggleSidebar}
                 className="
-                  absolute right-4 top-4
-
+                  absolute right-3 top-3
+                  z-10
                   flex h-8 w-8 items-center justify-center
-
-                  rounded-full
-
-                  hover:bg-zinc-100
+                  rounded-lg
+                  text-zinc-400
+                  transition-colors
+                  hover:bg-zinc-100 hover:text-zinc-700
                 "
               >
                 <X size={16} />

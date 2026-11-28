@@ -24,9 +24,9 @@ export default function SidebarRecentNotes({
 
       <p
         className="
-          mb-2 px-3
+          mb-2 px-2.5
 
-          text-[11px]
+          text-[10px]
           font-medium
           uppercase
           tracking-[0.14em]
@@ -40,8 +40,8 @@ export default function SidebarRecentNotes({
       {notes.length === 0 ? (
         <div
           className="
-            rounded-2xl border border-dashed border-zinc-200
-            px-4 py-6 text-center
+            rounded-xl border border-dashed border-zinc-200/80
+            px-3 py-4 text-center
           "
         >
           <p className="text-sm text-zinc-500">
@@ -69,9 +69,9 @@ export default function SidebarRecentNotes({
                 className="
                   group
 
-                  flex h-10 w-full items-center gap-3
+                  flex h-8 w-full items-center gap-2.5
 
-                  rounded-xl
+                  rounded-[10px]
 
                   px-3
 

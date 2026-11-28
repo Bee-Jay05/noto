@@ -39,7 +39,7 @@ export default function ViewToggle({ className = '' }: ViewToggleProps) {
     <div
       role="tablist"
       aria-label="View"
-      className={`relative inline-flex items-center gap-0.5 p-1 rounded-[10px] bg-gray-100 ${className}`}
+      className={`relative inline-flex h-9 items-center gap-0.5 rounded-[10px] border border-zinc-200/80 bg-zinc-100/90 p-1 shadow-[0_6px_18px_-8px_rgba(24,24,27,0.28),0_2px_5px_-2px_rgba(24,24,27,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] ${className}`}
     >
       {VIEW_OPTIONS.map(({ id, label, icon: Icon }) => {
         const isActive = activeView === id
@@ -50,7 +50,7 @@ export default function ViewToggle({ className = '' }: ViewToggleProps) {
             aria-selected={isActive}
             aria-label={label}
             onClick={() => setActiveView(id)}
-            className="relative px-2.5 py-1.25 rounded-lg text-sm font-medium"
+            className="relative h-7 px-2.5 rounded-[7px] text-[13px] font-medium transition-colors"
           >
             {isActive && (
               // Shared layoutId: Framer Motion animates this element's
@@ -61,7 +61,7 @@ export default function ViewToggle({ className = '' }: ViewToggleProps) {
               <motion.div
                 layoutId="view-toggle-pill"
                 transition={PILL_SPRING}
-                className="absolute inset-0 bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+                className="absolute inset-0 rounded-[7px] border border-zinc-200/70 bg-white shadow-[0_4px_10px_-5px_rgba(24,24,27,0.38),0_1px_2px_rgba(24,24,27,0.10),inset_0_1px_0_rgba(255,255,255,1)]"
               />
             )}
             <span

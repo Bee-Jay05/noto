@@ -55,21 +55,21 @@ export default function SidebarUserMenu({
   
   
   return (
-    <div className="border-t border-zinc-200/70 p-3">
+    <div className="border-t border-zinc-200/70 px-3 py-3">
       <motion.div
         whileHover={{
           scale: 1.01,
         }}
         className={`
-          flex items-center rounded-2xl
-          p-2 transition-colors duration-200
+          flex items-center rounded-[10px]
+          px-1.5 py-1.5 transition-colors duration-200
           hover:bg-zinc-100/80
-          gap-3
+          gap-2.5
         `}
       >
         <div
           className="
-            relative flex h-10 w-10 shrink-0 items-center justify-center
+            relative flex h-9 w-9 shrink-0 items-center justify-center
             overflow-hidden rounded-full
             bg-zinc-900
             text-sm font-semibold text-white
@@ -80,7 +80,7 @@ export default function SidebarUserMenu({
               src={avatarUrl}
               alt={`${name} profile picture`}
               fill
-              sizes="40px"
+              sizes="36px"
               className="object-cover"
               referrerPolicy="no-referrer"
             />

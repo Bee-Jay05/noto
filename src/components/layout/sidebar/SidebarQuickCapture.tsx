@@ -22,8 +22,8 @@ export default function SidebarQuickCapture({
       whileTap={{ scale: isCreating ? 1 : 0.98 }}
       className={`
         group
-        flex h-11 w-full items-center
-        rounded-2xl
+        flex h-10 w-full items-center gap-3
+        rounded-[10px]
 
         bg-zinc-900
         px-3
@@ -38,8 +38,6 @@ export default function SidebarQuickCapture({
 
         disabled:opacity-50
         disabled:cursor-not-allowed
-
-        justify-center
       `}
     >
       {isCreating ? (
@@ -50,10 +48,7 @@ export default function SidebarQuickCapture({
 
       <AnimatePresence>
           <motion.div
-            
-            className="
-              ml-3 flex flex-1 items-center justify-between
-            "
+            className="flex flex-1 items-center justify-start"
           >
             <span
               className="

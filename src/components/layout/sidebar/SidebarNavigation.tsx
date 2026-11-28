@@ -55,9 +55,9 @@ export default function SidebarNavigation({
     <nav>
         <p
           className="
-            mb-2 px-3
+            mb-2 px-2.5
 
-            text-[11px]
+            text-[10px]
             font-medium
             uppercase
             tracking-[0.14em]
@@ -129,9 +129,9 @@ export default function SidebarNavigation({
                 className={`
                   group
 
-                  flex h-10 w-full items-center
+                  flex h-10 w-full items-center gap-3
 
-                  rounded-xl
+                  rounded-[10px]
 
                   px-3
 
@@ -140,9 +140,10 @@ export default function SidebarNavigation({
                   ${
                     isActive
                       ? `
-                        bg-zinc-900
-                        text-white
-                        shadow-sm
+                        border border-[#3A8C70]/60
+                        bg-[linear-gradient(135deg,#3E9777_0%,#397F64_100%)]
+                        text-[#FFFFFF]
+                        shadow-[0_4px_12px_rgba(57,127,100,0.16),inset_0_1px_0_rgba(255,255,255,0.12)]
                       `
                       : `
                         text-zinc-600
@@ -182,8 +183,6 @@ export default function SidebarNavigation({
                         duration: 0.15,
                       }}
                       className="
-                        ml-3
-
                         text-[14px]
                         font-medium
                       "

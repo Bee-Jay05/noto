@@ -25,13 +25,13 @@ export default function SidebarTags({
 
       <div
         className="
-          mb-2 flex items-center justify-between
-          px-3
+          mb-1 flex h-6 items-center justify-between
+          px-2.5
         "
       >
         <p
           className="
-            text-[11px]
+            text-[10px]
             font-medium
             uppercase
             tracking-[0.14em]
@@ -63,8 +63,8 @@ export default function SidebarTags({
       {tags.length === 0 ? (
         <div
           className="
-            rounded-2xl border border-dashed border-zinc-200
-            px-4 py-6 text-center
+            rounded-xl border border-dashed border-zinc-200/80
+            px-3 py-4 text-center
           "
         >
           <p className="text-sm text-zinc-500">
@@ -90,9 +90,9 @@ export default function SidebarTags({
               className="
                 group
 
-                flex h-10 w-full items-center
+                flex h-8 w-full items-center
 
-                rounded-xl
+                rounded-[10px]
 
                 px-3
 
