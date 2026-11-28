@@ -11,8 +11,8 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: "Notevo",
-  description: "Notevo notes app",
+  title: "Noted",
+  description: "Noted notes app",
 }
 
 export default function RootLayout({

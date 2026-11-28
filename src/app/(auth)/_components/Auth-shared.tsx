@@ -5,21 +5,18 @@
 // They get included in the client bundle because their parent forms are Client
 // Components, but they themselves have zero runtime cost.
 
+import Image from 'next/image'
+
 export function AppLogo() {
   return (
-    <div className="flex items-center gap-2.5">
-      <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center shrink-0">
-        {/* Stacked lines — universal "notes" metaphor */}
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <rect x="3" y="4"  width="10" height="1.5" rx="0.75" fill="white" />
-          <rect x="3" y="7"  width="7"  height="1.5" rx="0.75" fill="white" />
-          <rect x="3" y="10" width="8.5" height="1.5" rx="0.75" fill="white" />
-        </svg>
-      </div>
-      <span className="font-display text-sm font-semibold text-gray-900 tracking-tight select-none">
-        Notevo
-      </span>
-    </div>
+    <Image
+      src="/noted_logo_transparent.png"
+      alt="Noted"
+      width={180}
+      height={70}
+      priority
+      className="h-auto w-36 object-contain"
+    />
   )
 }
 

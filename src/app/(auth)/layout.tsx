@@ -16,8 +16,8 @@ export const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    template: '%s — Notevo',
-    default: 'Notevo',
+    template: '%s — Noted',
+    default: 'Noted',
   },
 }
 

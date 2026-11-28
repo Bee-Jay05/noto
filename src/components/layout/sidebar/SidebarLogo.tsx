@@ -1,17 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import Image from 'next/image'
 
 interface Props {
-  isOpen: boolean
   onNavigate: () => void
 }
 
-export default function SidebarLogo({
-  isOpen,
-  onNavigate,
-}: Props) {
+export default function SidebarLogo({ onNavigate }: Props) {
   return (
     <div className="border-b border-zinc-200/70 px-3 py-4">
       <Link
@@ -27,62 +24,17 @@ export default function SidebarLogo({
         <motion.div
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.98 }}
-          className="
-            relative flex h-10 w-10 shrink-0 items-center justify-center
-            rounded-2xl
-            bg-zinc-900
-            shadow-sm
-          "
+          className="relative flex h-10 shrink-0 items-center justify-start"
         >
-          {/* Dummy Logo */}
-          <div className="relative h-4 w-4">
-            <div className="absolute inset-0 rotate-45 rounded-[3px] border-2 border-white" />
-          </div>
+          <Image
+            src="/noted_logo_transparent.png"
+            alt="Noted"
+            width={180}
+            height={70}
+            priority
+            className="h-9 w-auto max-w-40 object-contain"
+          />
         </motion.div>
-
-        <AnimatePresence mode="wait">
-            <motion.div
-              initial={{
-                opacity: 0,
-                x: -10,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-              }}
-              exit={{
-                opacity: 0,
-                x: -10,
-              }}
-              transition={{
-                duration: 0.15,
-              }}
-              className="min-w-0"
-            >
-              <h2
-                className="
-                  truncate
-                  font-display
-                  text-[15px]
-                  font-semibold
-                  tracking-tight
-                  text-zinc-900
-                "
-              >
-                Noted
-              </h2>
-
-              <p
-                className="
-                  truncate
-                  text-xs
-                  text-zinc-500
-                "
-              >
-                Personal Workspace
-              </p>
-            </motion.div>
-        </AnimatePresence>
       </Link>
     </div>
   )

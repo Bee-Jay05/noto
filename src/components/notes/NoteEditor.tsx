@@ -344,8 +344,8 @@ export default function NoteEditor({
   // outside the React tree) from this component's setState.
   useEffect(() => {
     const open = () => setIsAIPanelOpen(true)
-    window.addEventListener('notevo:open-ai', open)
-    return () => window.removeEventListener('notevo:open-ai', open)
+    window.addEventListener('noted:open-ai', open)
+    return () => window.removeEventListener('noted:open-ai', open)
   }, [])
 
   // ── Derived state ──────────────────────────────────────────────────────────

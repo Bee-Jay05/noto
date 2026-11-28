@@ -1,4 +1,3 @@
-
 import { NextRequest } from 'next/server'
 import { and, eq } from 'drizzle-orm'
 import { createClient } from '@/lib/supabase/server'
@@ -69,7 +68,7 @@ export async function POST(request: NextRequest) {
     // Generate the summary.
     const response = await genAI.interactions.create({
       model: 'gemini-3.8-flash',
-      input: `You are an assistant inside Noto, a personal note-taking application.
+      input: `You are an assistant inside Noted, a personal note-taking application.
 
 Summarize the following note accurately.
 

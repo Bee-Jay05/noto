@@ -21,7 +21,7 @@ const slides = [
     image: '/slide-1.png',
     title: 'Your ideas deserve better than organized chaos.',
     description:
-      'Notevo turns scattered thoughts into clarity.',
+      'Noted turns scattered thoughts into clarity.',
   },
   {
     image: '/slide-2.png',
@@ -33,7 +33,7 @@ const slides = [
     image: '/slide-3.png',
     title: 'From chaos to clarity.',
     description:
-      'Build your second brain with Notevo.',
+      'Build your second brain with Noted.',
   },
 ]
 

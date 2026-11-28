@@ -82,7 +82,6 @@ export default function AppSidebar({
     <div className="flex h-full flex-col">
       <SidebarHeader>
         <SidebarLogo
-          isOpen={isSidebarOpen}
           onNavigate={() => {
             resetFilters()
             setActiveView('list')

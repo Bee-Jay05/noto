@@ -128,7 +128,7 @@ export const SLASH_COMMANDS: CommandItem[] = [
       // Dispatch a DOM event — keeps this ProseMirror plugin code fully
       // decoupled from React state. NoteEditor.tsx listens for this event
       // and opens the AI panel.
-      window.dispatchEvent(new CustomEvent('notevo:open-ai'))
+      window.dispatchEvent(new CustomEvent('noted:open-ai'))
     },
   },
 ]
