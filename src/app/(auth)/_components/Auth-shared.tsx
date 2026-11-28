@@ -10,12 +10,12 @@ import Image from 'next/image'
 export function AppLogo() {
   return (
     <Image
-      src="/noted_logo_white.png"
+      src="/Noted-Photoroom.png"
       alt="Noted"
       width={180}
       height={70}
       priority
-      className="h-auto w-36 object-contain"
+      className="h-auto w-full max-w-32 object-contain"
     />
   )
 }

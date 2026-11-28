@@ -11,8 +11,9 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: "Noted",
-  description: "Noted notes app",
+  title: "Noted — A little more clarity. A lot less clutter.",
+  description:
+    "Capture ideas, organize your notes, and bring all your thoughts together in one beautifully simple workspace.",
 }
 
 export default function RootLayout({

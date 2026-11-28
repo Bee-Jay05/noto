@@ -25,7 +25,7 @@ export default function SidebarLogo({ onNavigate }: Props) {
           className="relative flex h-10 shrink-0 items-center justify-start"
         >
           <Image
-            src="/noted_logo_white.png"
+            src="/Noted-Photoroom.png"
             alt="Noted"
             width={180}
             height={70}
