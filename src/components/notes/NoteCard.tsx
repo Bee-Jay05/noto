@@ -151,21 +151,15 @@ export function NoteCard({
     return (
       <>
         <Card
-          className="group relative overflow-visible rounded-xl border border-black/8 bg-white p-0 transition-colors hover:border-black/14"
-          style={{
-            color: textColor,
-          }}
+          onClick={onEdit}
+          className="group relative cursor-pointer overflow-visible rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-[0_1px_2px_rgba(24,24,27,0.02),0_8px_24px_rgba(24,24,27,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300/90 hover:shadow-[0_2px_4px_rgba(24,24,27,0.03),0_14px_32px_rgba(24,24,27,0.08)]"
         >
-          {/* Color accent */}
           <div
-            className="absolute inset-y-0 left-0 w-1 rounded-l-xl"
-            style={{
-              backgroundColor: bgColor,
-            }}
+            className="absolute inset-y-3 left-0 w-0.75 rounded-r-full"
+            style={{ backgroundColor: bgColor }}
           />
 
-          <div className="flex items-center gap-4 px-5 py-3.5">
-            {/* Title */}
+          <div className="flex items-center gap-3 px-4 py-3 sm:px-5">
             <button
               type="button"
               onClick={(event) => {
@@ -174,22 +168,32 @@ export function NoteCard({
               }}
               className="min-w-0 flex-1 text-left"
             >
-              <h3 className="truncate text-[15px] font-semibold text-gray-900 transition-colors hover:text-gray-600">
+              <h3 className="truncate text-[14px] font-semibold leading-5 tracking-tight text-zinc-900">
                 {note.title || 'Untitled'}
               </h3>
+              {preview && (
+                <p className="mt-0.5 truncate text-[12px] leading-5 text-zinc-400">
+                  {preview}
+                </p>
+              )}
             </button>
 
-            {/* Date */}
-            <span className="hidden shrink-0 text-[11px] font-medium text-gray-400 sm:block">
+            {note.tags.length > 0 && (
+              <span className="hidden max-w-28 shrink-0 truncate rounded-md border border-zinc-200/80 bg-zinc-50 px-2 py-1 text-[10px] font-semibold text-zinc-500 md:inline">
+                {note.tags[0].name}
+              </span>
+            )}
+
+            <span className="hidden shrink-0 rounded-md border border-sky-100 bg-sky-50 px-2 py-1 text-[10px] font-bold tabular-nums text-sky-700 sm:block">
               {formattedDate}
             </span>
 
-            {/* Pin indicator */}
             {note.isPinned && (
-              <Pin className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+              <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+                <Pin className="h-3.5 w-3.5 fill-current" />
+              </div>
             )}
 
-            {/* Menu */}
             <button
               ref={menuButtonRef}
               type="button"
@@ -197,11 +201,11 @@ export function NoteCard({
                 event.stopPropagation()
                 setIsMenuOpen((open) => !open)
               }}
-              className="shrink-0 rounded-lg p-1.5 text-gray-400 opacity-0 transition-all hover:bg-gray-100 hover:text-gray-700 group-hover:opacity-100 focus:opacity-100"
+              className="flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 opacity-70 transition-all hover:bg-zinc-100 hover:text-zinc-700 group-hover:opacity-100 focus:opacity-100"
               aria-label="Note actions"
               aria-expanded={isMenuOpen}
             >
-              <MoreHorizontal className="h-4.5 w-4.5" />
+              <MoreHorizontal className="h-4 w-4" />
             </button>
           </div>
         </Card>
@@ -281,22 +285,16 @@ export function NoteCard({
   return (
     <>
       <Card
-        className="group relative overflow-visible rounded-xl border border-black/8 bg-white p-0 transition-colors hover:border-black/14"
-        style={{
-          color: textColor,
-        }}
+        onClick={onEdit}
+        className="group relative min-h-48 cursor-pointer overflow-visible rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-[0_1px_2px_rgba(24,24,27,0.02),0_10px_28px_rgba(24,24,27,0.055)] transition-all duration-200 hover:-translate-y-1 hover:border-zinc-300/90 hover:shadow-[0_2px_4px_rgba(24,24,27,0.03),0_18px_38px_rgba(24,24,27,0.10)]"
       >
-        {/* Color accent */}
         <div
-          className="absolute inset-y-0 left-0 w-1 rounded-l-xl"
-          style={{
-            backgroundColor: bgColor,
-          }}
+          className="absolute inset-x-5 top-0 h-0.75 rounded-b-full opacity-90"
+          style={{ backgroundColor: bgColor === '#FAFAFA' ? '#18181b' : bgColor }}
         />
 
-        <div className="relative px-5 py-4">
-          {/* Header */}
-          <div className="flex items-start gap-4">
+        <div className="flex h-full min-h-48 flex-col px-5 py-5">
+          <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               <button
                 type="button"
@@ -306,23 +304,22 @@ export function NoteCard({
                 }}
                 className="block max-w-full text-left"
               >
-                <h3 className="truncate text-[16px] font-semibold leading-5 tracking-[-0.01em] text-gray-900 transition-colors hover:text-gray-600">
+                <h3 className="truncate text-[16px] font-bold leading-6 tracking-tight text-zinc-950">
                   {note.title || 'Untitled'}
                 </h3>
               </button>
 
               {preview ? (
-                <p className="mt-1.5 line-clamp-2 max-w-3xl text-[13px] leading-[1.45] text-gray-500">
+                <p className="mt-2 line-clamp-3 text-[13px] leading-[1.55] text-zinc-500">
                   {preview}
                 </p>
               ) : (
-                <p className="mt-1.5 text-[13px] leading-[1.45] text-gray-400">
-                  No content
+                <p className="mt-2 text-[13px] leading-[1.55] text-zinc-400">
+                  No content yet
                 </p>
               )}
             </div>
 
-            {/* Menu */}
             <button
               ref={menuButtonRef}
               type="button"
@@ -330,63 +327,51 @@ export function NoteCard({
                 event.stopPropagation()
                 setIsMenuOpen((open) => !open)
               }}
-              className="shrink-0 rounded-lg p-1.5 text-gray-400 opacity-0 transition-all hover:bg-gray-100 hover:text-gray-700 group-hover:opacity-100 focus:opacity-100"
+              className="flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 opacity-60 transition-all hover:bg-zinc-100 hover:text-zinc-700 group-hover:opacity-100 focus:opacity-100"
               aria-label="Note actions"
               aria-expanded={isMenuOpen}
             >
-              <MoreHorizontal className="h-4.5 w-4.5" />
+              <MoreHorizontal className="h-4 w-4" />
             </button>
           </div>
 
-          {/* Tags */}
-          {note.tags.length > 0 && (
-            <div className="mt-3 flex flex-wrap items-center gap-1.5">
-              {note.tags.slice(0, 3).map((tag) => (
-                <span
-                  key={tag.id}
-                  className="rounded-md bg-black/6 px-2 py-0.5 text-[11px] font-medium text-gray-600"
-                >
-                  {tag.name}
-                </span>
-              ))}
-
-              {note.tags.length > 3 && (
-                <span className="text-[11px] text-gray-400">
-                  +{note.tags.length - 3}
-                </span>
-              )}
-            </div>
-          )}
-
-          {/* Footer */}
-          <div className="mt-3 flex items-center gap-2 text-[11px] font-medium text-gray-400">
-            <span>{formattedDate}</span>
-
-            <span className="text-gray-300">·</span>
-
-            <span>
-              {wordCount} {wordCount === 1 ? 'word' : 'words'}
-            </span>
-
-            {note.isPinned && (
-              <>
-                <span className="text-gray-300">·</span>
-
-                <Pin className="h-3 w-3 fill-current" />
-              </>
+          <div className="mt-auto pt-5">
+            {note.tags.length > 0 && (
+              <div className="mb-3 flex flex-wrap items-center gap-1.5">
+                {note.tags.slice(0, 2).map((tag) => (
+                  <span
+                    key={tag.id}
+                    className="rounded-md border border-zinc-200/70 bg-zinc-50 px-2 py-1 text-[10px] font-semibold leading-none text-zinc-600"
+                  >
+                    {tag.name}
+                  </span>
+                ))}
+                {note.tags.length > 2 && (
+                  <span className="text-[10px] font-medium text-zinc-400">
+                    +{note.tags.length - 2}
+                  </span>
+                )}
+              </div>
             )}
 
-            <button
-              type="button"
-              onClick={(event) => {
-                event.stopPropagation()
-                onEdit?.()
-              }}
-              className="ml-auto flex items-center gap-1 text-gray-400 opacity-0 transition-opacity hover:text-gray-700 group-hover:opacity-100"
-            >
-              <span>Edit</span>
-              <ChevronRight className="h-3 w-3" />
-            </button>
+            <div className="flex items-center gap-1.5 border-t border-zinc-100 pt-3">
+              <span className="rounded-md border border-sky-100 bg-sky-50 px-2 py-1 text-[10px] font-bold tabular-nums text-sky-700">
+                {formattedDate}
+              </span>
+              <span className="rounded-md border border-violet-100 bg-violet-50 px-2 py-1 text-[10px] font-bold tabular-nums text-violet-700">
+                {wordCount} {wordCount === 1 ? 'word' : 'words'}
+              </span>
+
+              {note.isPinned && (
+                <span className="ml-auto flex size-7 items-center justify-center rounded-lg border border-amber-100 bg-amber-50 text-amber-600" title="Pinned">
+                  <Pin className="h-3 w-3 fill-current" />
+                </span>
+              )}
+
+              {!note.isPinned && (
+                <ChevronRight className="ml-auto h-3.5 w-3.5 text-zinc-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-zinc-500" />
+              )}
+            </div>
           </div>
         </div>
       </Card>

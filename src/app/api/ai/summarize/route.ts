@@ -65,39 +65,59 @@ export async function POST(request: NextRequest) {
       return apiError('Daily AI request limit reached. Try again tomorrow.', 429)
     }
 
-    // Generate the summary.
-    const response = await genAI.interactions.create({
-      model: 'gemini-3.8-flash',
-      input: `You are an assistant inside Noted, a personal note-taking application.
+    const truncatedNoteText = noteText.length > 12000
+      ? `${noteText.slice(0, 12000)}…`
+      : noteText
 
-Summarize the following note accurately.
+    const stream = await genAI.models.generateContentStream(
+      {
+        model: 'gemini-flash-lite-latest',
+        contents: `Summarize this note for its owner. Be concise, accurate, and useful.
 
-Instructions:
-- Preserve the main ideas and important details.
-- Remove repetition and unnecessary wording.
-- Use clear, natural language.
-- Organize the summary into short paragraphs or bullet points when appropriate.
-- Do not introduce information that is not present in the original note.
-- Keep the summary concise but informative.
-- Return only the summary, without introductory phrases.
+Rules:
+- Preserve important facts and main ideas.
+- Use short paragraphs or bullets.
+- Do not add information outside the note.
+- Return only the summary.
 
-Note title: ${note.title}
+Title: ${note.title}
 
-Note content:
-${noteText}`,
+Content:
+${truncatedNoteText}`,
+        config: {
+          temperature: 0.2,
+          maxOutputTokens: 700,
+        },
+      },
+      {
+        timeout_ms: 25000,
+        retries: 0,
+      }
+    )
+
+    const encoder = new TextEncoder()
+    const readable = new ReadableStream({
+      async start(controller) {
+        try {
+          for await (const chunk of stream) {
+            const text = chunk.text
+            if (text) controller.enqueue(encoder.encode(text))
+          }
+          controller.close()
+        } catch (error) {
+          console.error('[POST /api/ai/summarize stream]', error)
+          controller.enqueue(encoder.encode('\n\nThe AI timed out or could not complete this request.'))
+          controller.close()
+        }
+      },
     })
 
-    const summary = response.output_text?.trim()
-
-    if (!summary) {
-      return apiError('The AI could not generate a summary. Try again.', 502)
-    }
-
-    return apiSuccess({
-      summary,
-      usage: {
-        limit: rateLimit.limit,
-        remaining: rateLimit.remaining,
+    return new Response(readable, {
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-RateLimit-Limit': String(rateLimit.limit),
+        'X-RateLimit-Remaining': String(rateLimit.remaining),
       },
     })
   } catch (error) {

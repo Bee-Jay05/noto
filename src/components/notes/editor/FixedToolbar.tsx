@@ -43,16 +43,10 @@ export interface FixedToolbarProps {
 export default function FixedToolbar({ editor, onAIClick }: FixedToolbarProps) {
   if (!editor) return null
 
-  console.log('[FixedToolbar] Mounted with editor:', editor.isActive)
-
-  // Helper to run commands with error handling and logging
-  const runCommand = (name: string, command: () => boolean) => {
+  const runCommand = (_name: string, command: () => boolean) => {
     try {
-      const result = command()
-      console.log(`[Toolbar] ${name}:`, result)
-      return result
-    } catch (e) {
-      console.error(`[Toolbar] ${name} error:`, e)
+      return command()
+    } catch {
       return false
     }
   }
@@ -130,7 +124,7 @@ export default function FixedToolbar({ editor, onAIClick }: FixedToolbarProps) {
   ]
 
   return (
-    <div className="flex items-center gap-0.5 px-3 h-10 shrink-0">
+    <div className="flex h-12 shrink-0 items-center gap-1">
       {groups.map((group, gi) => (
         <div key={gi} className="flex items-center gap-0.5">
           {group.map(({ icon: Icon, label, action, isActive }) => {
@@ -142,36 +136,29 @@ export default function FixedToolbar({ editor, onAIClick }: FixedToolbarProps) {
                 title={label}
                 aria-label={label}
                 aria-pressed={active}
-                className={[
-                  'p-1.5 rounded-md transition-colors duration-100',
+                className={`flex size-8 items-center justify-center rounded-lg transition-all ${
                   active
-                    ? 'bg-gray-900 text-white'
-                    : 'text-gray-400 hover:bg-gray-100 hover:text-gray-700',
-                ].join(' ')}
+                    ? 'bg-zinc-900 text-white shadow-[0_3px_8px_rgba(24,24,27,0.18)]'
+                    : 'text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700'
+                }`}
               >
-                <Icon size={14} strokeWidth={active ? 2.4 : 1.8} />
+                <Icon size={15} strokeWidth={active ? 2.3 : 1.8} />
               </button>
             )
           })}
 
-          {/* Divider between groups */}
           {gi < groups.length - 1 && (
-            <div className="w-px h-4 bg-gray-200 mx-1 shrink-0" />
+            <div className="mx-1 h-5 w-px shrink-0 bg-zinc-200" />
           )}
         </div>
       ))}
 
-      {/* AI — right-aligned, visually distinct */}
       <button
         onClick={onAIClick}
-        className="ml-auto flex items-center gap-1.5 px-2.5 py-1 rounded-lg
-          text-xs font-medium text-gray-500
-          border border-gray-200 bg-white
-          hover:border-gray-300 hover:text-gray-800
-          transition-colors duration-150 shrink-0"
+        className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-3 text-[11px] font-bold text-violet-700 shadow-[0_3px_10px_rgba(124,58,237,0.08)] transition-all hover:border-violet-300 hover:bg-violet-100"
       >
-        <Sparkles size={12} strokeWidth={1.8} />
-        <span>AI</span>
+        <Sparkles size={13} strokeWidth={1.9} />
+        AI
       </button>
     </div>
   )

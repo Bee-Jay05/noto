@@ -235,11 +235,13 @@ export default function NoteEditor({
         // prose-gray = slightly softer than default prose-black headings.
         // min-h-[480px] prevents the editor from collapsing when empty.
         class: [
-          'prose prose-gray dark:prose-invert max-w-none',
-          'focus:outline-none',
-          'min-h-[480px] pb-40',
-          // Tiptap code blocks use <pre><code>. The typography plugin
-          // styles these with overflow-x-auto by default.
+          'prose prose-zinc dark:prose-invert max-w-none',
+          'prose-headings:tracking-tight prose-headings:text-zinc-950',
+          'prose-p:text-zinc-700 prose-p:leading-7 prose-p:my-3',
+          'prose-li:text-zinc-700 prose-li:leading-7',
+          'prose-blockquote:border-l-violet-300 prose-blockquote:text-zinc-600',
+          'prose-code:rounded-md prose-code:bg-zinc-100 prose-code:px-1.5 prose-code:py-0.5',
+          'focus:outline-none min-h-[520px] pb-40',
         ].join(' '),
       },
     },
@@ -364,21 +366,17 @@ export default function NoteEditor({
   const editorShell = (
     <div
       className={[
-        'flex flex-col overflow-hidden bg-white',
-        isFocusMode ? 'fixed inset-0 z-9999 w-screen h-screen' : 'relative h-full',
-      ].join(' ')}  
+        'flex flex-col overflow-hidden bg-zinc-50/70',
+        isFocusMode ? 'fixed inset-0 z-9999 h-screen w-screen' : 'relative h-full',
+      ].join(' ')}
     >
-      
-      {/* Editor Header */}
-      <div className="shrink-0">
-        <div className="max-w-3xl mx-auto px-8 xl:px-12 pt-10">
+      <div className="shrink-0 border-b border-zinc-200/70 bg-white">
+        <div className="mx-auto max-w-225 px-5 pt-7 sm:px-8 xl:px-10">
           <EditorHeader
             note={note}
             title={localTitle}
             onTitleChange={(value) => {
               setLocalTitle(value)
-              // Trigger save with current editor content + new title.
-              // getJSON() is safe to call even when editor is null (returns '').
               triggerSave(editor?.getJSON() ?? null, value)
             }}
             wordCount={wordCount}
@@ -390,15 +388,12 @@ export default function NoteEditor({
             onToggleArchive={() => onToggleArchive(note)}
             titleRef={titleInputRef}
           />
-          <div className="h-px bg-gray-100 mt-6" />
         </div>
       </div>
 
-      {/* Scrollable Editor with Sticky Toolbar */}
       <div className="flex-1 overflow-y-auto">
-        {/* Fixed Toolbar - Sticky within scroll container */}
-        <div className="sticky top-0 z-50 bg-white border-b border-gray-100">
-          <div className="max-w-3xl mx-auto px-8 xl:px-12">
+        <div className="sticky top-0 z-50 border-b border-zinc-200/70 bg-white/95 backdrop-blur-xl">
+          <div className="mx-auto max-w-225 px-5 sm:px-8 xl:px-10">
             <FixedToolbar
               editor={editor}
               onAIClick={() => setIsAIPanelOpen(true)}
@@ -406,9 +401,10 @@ export default function NoteEditor({
           </div>
         </div>
 
-        {/* Editor Content */}
-        <div className="max-w-3xl mx-auto px-8 xl:px-12 pt-8 pb-20">
-          <EditorContent editor={editor} />
+        <div className="mx-auto max-w-225 px-4 py-6 sm:px-8 sm:py-8 xl:px-10">
+          <div className="rounded-2xl border border-zinc-200/80 bg-white px-6 py-7 shadow-[0_8px_30px_rgba(24,24,27,0.055)] sm:px-10 sm:py-9">
+            <EditorContent editor={editor} />
+          </div>
 
           {editor && <FloatingToolbar editor={editor} />}
         </div>
@@ -417,15 +413,10 @@ export default function NoteEditor({
       <button
         type="button"
         onClick={() => toggleFocusMode()}
-        className="absolute bottom-5 right-5 z-40 flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-600 shadow-sm transition-colors hover:bg-gray-50 hover:text-gray-900"
+        className="absolute bottom-5 right-5 z-40 flex h-10 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3.5 text-[12px] font-semibold text-zinc-600 shadow-[0_8px_24px_rgba(24,24,27,0.10)] transition-all hover:-translate-y-0.5 hover:border-zinc-300 hover:text-zinc-900"
         aria-label={isFocusMode ? 'Exit focus mode' : 'Enter focus mode'}
       >
-        {isFocusMode ? (
-          <Minimize2 size={15} />
-        ) : (
-          <Maximize2 size={15} />
-        )}
-
+        {isFocusMode ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
         {isFocusMode ? 'Exit focus' : 'Focus mode'}
       </button>
 

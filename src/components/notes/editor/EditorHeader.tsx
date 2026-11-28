@@ -101,98 +101,87 @@ export default function EditorHeader({
   }
 
   return (
-    <div className="mb-1">
-      {/* ── Title ─────────────────────────────────────────────────────── */}
-      <input
-        ref={titleRef}
-        type="text"
-        value={title}
-        onChange={(e) => onTitleChange(e.target.value)}
-        placeholder="Untitled"
-        // `resize-none` and single-line deliberately — title is one line.
-        // For multi-line titles, switch to a <textarea> with auto-resize.
-        className="block w-full text-[2.25rem] font-bold text-gray-900
-          bg-transparent border-none outline-none ring-0
-          placeholder:text-gray-200 tracking-tight leading-tight
-          mb-4 caret-gray-400"
-        // Prevent accidental newlines if user pastes rich text
-        onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault() }}
-      />
+    <div className="pb-5">
+      <div className="flex items-start gap-4">
+        <input
+          ref={titleRef}
+          type="text"
+          value={title}
+          onChange={(e) => onTitleChange(e.target.value)}
+          placeholder="Untitled"
+          className="min-w-0 flex-1 border-0 bg-transparent text-[34px] font-bold leading-[1.12] tracking-[-0.035em] text-zinc-950 outline-none ring-0 placeholder:text-zinc-200 sm:text-[38px]"
+          onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault() }}
+        />
 
-      {/* ── Metadata row ──────────────────────────────────────────────── */}
-      <div className="flex items-center flex-wrap gap-x-2 gap-y-1 mb-4 min-h-5">
-        {createdLabel && (
-          <span className="text-xs text-gray-400">{createdLabel}</span>
-        )}
-
-        {createdLabel && (
-          <span className="text-xs text-gray-300" aria-hidden>·</span>
-        )}
-
-        <span className="text-xs text-gray-400">
-          {wordCount.toLocaleString()} {wordCount === 1 ? 'word' : 'words'}
-        </span>
-
-        {savedLabel && (
-          <>
-            <span className="text-xs text-gray-300" aria-hidden>·</span>
-            <span
-              className={[
-                'text-xs transition-colors duration-300',
-                saveStatus === 'saved' ? 'text-emerald-500' : 'text-gray-400',
-              ].join(' ')}
-            >
-              {savedLabel}
-            </span>
-          </>
-        )}
-
-        {/* AI button — right-aligned */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={onAIClick}
-            className="ml-auto flex items-center gap-1 text-xs text-gray-300
-              hover:text-gray-600 transition-colors duration-150
-              px-2 py-0.5 rounded-md hover:bg-gray-50"
-          >
-            <Sparkles size={11} strokeWidth={1.8} />
-            <span>AI</span>
-          </button>
-
+        <div className="flex shrink-0 items-center gap-1 rounded-xl border border-zinc-200/80 bg-white p-1 shadow-[0_4px_14px_rgba(24,24,27,0.05)]">
           <button
             type="button"
-            onClick={onDelete}
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
-            aria-label="Delete note"
+            onClick={onAIClick}
+            className="flex size-8 items-center justify-center rounded-lg text-violet-600 transition-all hover:bg-violet-50"
+            aria-label="Open AI assistant"
+            title="AI Assistant"
           >
-            <Trash2 className="h-4 w-4" />
-            Delete
+            <Sparkles size={16} strokeWidth={1.8} />
           </button>
+
           <button
             type="button"
             onClick={onTogglePin}
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-black/5"
+            className={`flex size-8 items-center justify-center rounded-lg transition-all ${
+              note.isPinned
+                ? 'bg-amber-50 text-amber-600'
+                : 'text-zinc-400 hover:bg-zinc-50 hover:text-zinc-700'
+            }`}
             aria-label={note.isPinned ? 'Unpin note' : 'Pin note'}
+            title={note.isPinned ? 'Unpin' : 'Pin'}
           >
-            {note.isPinned ? (
-              <PinOff className="h-4 w-4" />
-            ) : (
-              <Pin className="h-4 w-4" />
-            )}
-            {note.isPinned ? 'Unpin' : 'Pin'}
+            {note.isPinned ? <PinOff size={15} /> : <Pin size={15} />}
           </button>
 
           <button
             type="button"
             onClick={onToggleArchive}
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-black/5"
+            className="flex size-8 items-center justify-center rounded-lg text-zinc-400 transition-all hover:bg-zinc-50 hover:text-zinc-700"
             aria-label={note.isArchived ? 'Unarchive note' : 'Archive note'}
+            title={note.isArchived ? 'Unarchive' : 'Archive'}
           >
-            <Archive className="h-4 w-4" />
-            {note.isArchived ? 'Unarchive' : 'Archive'}
+            <Archive size={15} />
+          </button>
+
+          <button
+            type="button"
+            onClick={onDelete}
+            className="flex size-8 items-center justify-center rounded-lg text-zinc-400 transition-all hover:bg-red-50 hover:text-red-600"
+            aria-label="Delete note"
+            title="Delete"
+          >
+            <Trash2 size={15} />
           </button>
         </div>
-        
+      </div>
+
+      <div className="mt-3 flex min-h-6 flex-wrap items-center gap-1.5">
+        {createdLabel && (
+          <span className="rounded-md border border-sky-100 bg-sky-50 px-2 py-1 text-[10px] font-bold tabular-nums text-sky-700">
+            {createdLabel}
+          </span>
+        )}
+
+        <span className="rounded-md border border-violet-100 bg-violet-50 px-2 py-1 text-[10px] font-bold tabular-nums text-violet-700">
+          {wordCount.toLocaleString()} {wordCount === 1 ? 'word' : 'words'}
+        </span>
+
+        {savedLabel && (
+          <span
+            className={`rounded-md border px-2 py-1 text-[10px] font-bold ${
+              saveStatus === 'saved'
+                ? 'border-emerald-100 bg-emerald-50 text-emerald-700'
+                : 'border-zinc-200 bg-zinc-50 text-zinc-500'
+            }`}
+          >
+            {savedLabel}
+          </span>
+        )}
       </div>
 
       {/* ── Tags row ──────────────────────────────────────────────────── */}

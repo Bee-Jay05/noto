@@ -23,28 +23,6 @@ interface AIPanelProps {
   onClose: () => void
 }
 
-interface SummarizeResponse {
-  data: {
-    summary: string
-    usage: {
-      limit: number
-      remaining: number
-    }
-  } | null
-  error: string | null
-}
-
-interface WritingResponse {
-  data: {
-    suggestion: string
-    usage: {
-      limit: number
-      remaining: number
-    }
-  } | null
-  error: string | null
-}
-
 type WritingAction =
   | 'improve'
   | 'expand'
@@ -52,6 +30,34 @@ type WritingAction =
   | 'rewrite'
   | 'continue'
   | 'change-tone'
+
+async function readStreamingResponse(
+  response: Response,
+  onText: (text: string) => void
+): Promise<string> {
+  if (!response.ok) {
+    const message = await response.text()
+    throw new Error(message || 'Unable to complete the AI request.')
+  }
+
+  if (!response.body) {
+    return ''
+  }
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let result = ''
+
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+
+    result += decoder.decode(value, { stream: true })
+    onText(result)
+  }
+
+  return result
+}
 
 const writingActions = [
   {
@@ -90,7 +96,12 @@ const writingActions = [
     description: 'Adjust the writing style.',
     icon: MessageSquareText,
   },
-] as const
+] as const satisfies readonly {
+  id: WritingAction
+  label: string
+  description: string
+  icon: typeof WandSparkles
+}[]
 
 export default function AIPanel({
   noteId,
@@ -143,20 +154,17 @@ export default function AIPanel({
     try {
       const response = await fetch('/api/ai/summarize', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ noteId }),
+        signal: AbortSignal.timeout(30000),
       })
 
-      const result: SummarizeResponse = await response.json()
+      await readStreamingResponse(response, setSummary)
 
-      if (!response.ok || !result.data) {
-        throw new Error(result.error || 'Unable to summarize this note.')
+      const remainingRequests = response.headers.get('X-RateLimit-Remaining')
+      if (remainingRequests !== null) {
+        setRemaining(Number(remainingRequests))
       }
-
-      setSummary(result.data.summary)
-      setRemaining(result.data.usage.remaining)
     } catch (err) {
       setError(
         err instanceof Error
@@ -178,25 +186,22 @@ export default function AIPanel({
     try {
       const response = await fetch('/api/ai/write', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           noteId,
           text: selectedText,
           action: activeAction,
           ...(activeAction === 'change-tone' ? { tone } : {}),
         }),
+        signal: AbortSignal.timeout(30000),
       })
 
-      const result: WritingResponse = await response.json()
+      await readStreamingResponse(response, setSuggestion)
 
-      if (!response.ok || !result.data) {
-        throw new Error(result.error || 'Unable to generate a suggestion.')
+      const remainingRequests = response.headers.get('X-RateLimit-Remaining')
+      if (remainingRequests !== null) {
+        setRemaining(Number(remainingRequests))
       }
-
-      setSuggestion(result.data.suggestion)
-      setRemaining(result.data.usage.remaining)
     } catch (err) {
       setError(
         err instanceof Error
@@ -219,7 +224,7 @@ export default function AIPanel({
   }
 
   return (
-    <aside className="absolute inset-y-0 right-0 z-30 flex w-80 flex-col border-l border-gray-100 bg-white shadow-[-8px_0_32px_rgba(0,0,0,0.06)]">
+    <aside className="absolute inset-y-0 right-0 z-40 flex w-90 max-w-[calc(100%-24px)] flex-col border-l border-zinc-200/80 bg-white shadow-[-16px_0_40px_rgba(24,24,27,0.10)] backdrop-blur-xl">
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
         <div className="flex items-center gap-2">
           <Sparkles size={16} className="text-violet-500" />
