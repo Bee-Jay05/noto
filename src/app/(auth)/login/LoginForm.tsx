@@ -173,12 +173,13 @@ export default function LoginForm({
         </div>
 
         {/* Google */}
+        
         <Button
           type="button"
           variant="outline"
           className="w-full h-11"
           onClick={handleGoogleSignIn}
-          disabled={googleLoading}
+          disabled={googleLoading || loading}
         >
           {googleLoading ? (
             <>
@@ -186,9 +187,15 @@ export default function LoginForm({
               Redirecting...
             </>
           ) : (
-            'Continue with Google'
+            <>
+              <GoogleIcon size={18} />
+              <span className="ml-2">
+                Continue with Google
+              </span>
+            </>
           )}
         </Button>
+
 
         {/* Bottom link */}
         <p className="text-sm text-center text-muted-foreground">
