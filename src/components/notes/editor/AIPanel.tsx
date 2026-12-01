@@ -224,10 +224,10 @@ export default function AIPanel({
   }
 
   return (
-    <aside className="absolute inset-y-0 right-0 z-40 flex w-90 max-w-[calc(100%-24px)] flex-col border-l border-[#F3F5F7] bg-[#FEF9F6] shadow-[-16px_0_40px_rgba(31,42,58,0.10)] backdrop-blur-xl">
+    <aside className="absolute inset-y-0 right-0 z-60 flex w-90 max-w-[calc(100%-24px)] flex-col border-l border-[#F3F5F7] bg-[#FEF9F6] shadow-[-16px_0_40px_rgba(31,42,58,0.10)] backdrop-blur-xl">
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
         <div className="flex items-center gap-2">
-          <Sparkles size={16} className="text-violet-500" />
+          <Sparkles size={16} className="text-[#7698D8]" />
           <span className="text-sm font-semibold text-gray-900">
             AI Assistant
           </span>
@@ -260,7 +260,7 @@ export default function AIPanel({
               Selected text
             </p>
 
-            <div className="rounded-lg border border-violet-100 bg-violet-50/50 p-3">
+            <div className="rounded-lg border border-[#B0C4F2]/60 bg-[#A2D6F0]/15 p-3">
               <p className="whitespace-pre-wrap text-xs leading-6 text-gray-600">
                 {selectedText}
               </p>
@@ -289,7 +289,7 @@ export default function AIPanel({
                         : 'border-[#F3F5F7] hover:border-[#B0C4F2] hover:bg-[#A2D6F0]/20'
                     }`}
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#B0C4F2]/45 text-[#4F6696]">
                       <Icon size={17} />
                     </div>
 
@@ -317,7 +317,7 @@ export default function AIPanel({
             <select
               value={tone}
               onChange={(event) => setTone(event.target.value)}
-              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:border-violet-300"
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:border-[#A2D6F0]"
             >
               <option value="Professional">Professional</option>
               <option value="Casual">Casual</option>
@@ -358,7 +358,7 @@ export default function AIPanel({
               AI suggestion
             </p>
 
-            <div className="rounded-xl border border-violet-100 bg-violet-50/40 p-3">
+            <div className="rounded-xl border border-[#B0C4F2]/60 bg-[#A2D6F0]/15 p-3">
               <p className="whitespace-pre-wrap text-sm leading-7 text-gray-700">
                 {suggestion}
               </p>
@@ -370,9 +370,9 @@ export default function AIPanel({
           type="button"
           onClick={handleSummarize}
           disabled={isLoading}
-          className="flex w-full items-center gap-3 rounded-xl border border-gray-200 p-3 text-left transition-colors hover:border-violet-200 hover:bg-violet-50/50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center gap-3 rounded-xl border border-gray-200 p-3 text-left transition-colors hover:border-[#B0C4F2] hover:bg-[#A2D6F0]/15 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#B0C4F2]/45 text-[#4F6696]">
             {isLoading ? (
               <Loader2 size={17} className="animate-spin" />
             ) : (
